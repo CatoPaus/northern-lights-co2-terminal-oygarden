@@ -1,0 +1,8 @@
+{
+  "name": "norway-ccs-open-data-mcp",
+  "displayName": "Norway CCS Open Data MCP",
+  "description": "Zero-dependency Open Data sync & MCP server for Norwegian CCS regulations (Lovdata NLOD 2.0), Brønnøysundregistrene entity hierarchy, and Kartverket cadastre/LiDAR DTM+DOM elevation for Northern Lights CO2 Terminal Øygarden.",
+  "author": "ICM Co-Architect",
+  "homepage": "https://data.norge.no",
+  "repository": "https://github.com/CatoPaus/open-knowledge-studio"
+}

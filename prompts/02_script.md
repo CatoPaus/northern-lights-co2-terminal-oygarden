@@ -16,8 +16,36 @@ output:
   format: json
   schema:
     title: string
+    subtitle?: string
+    targetAudience?: string
+    totalEstimatedMinutes?: integer
     scriptBody: string
-    totalEstimatedMinutes: integer
+    overviewVisualPrompt?: string
+    overviewDiagram?: string
+    learningObjectives?: string[]
+    checklistGroups[]:
+      category: string
+      items: string[]
+    trainingModules[]:
+      moduleNumber: integer
+      title: string
+      durationMinutes: integer
+      legalBasis?: string
+      narration: string
+      visualPrompt?: string
+      diagram?: string
+      slideCues: string[]
+      actionItem: string
+    quiz[]:
+      question: string
+      options: string[]
+      correctIndex: integer
+      explanation: string
+    scenarios[]:
+      title: string
+      legalBasis?: string
+      scenario: string
+      recommendedAction: string
 ---
 {{#if globalIdentity}}
 {{globalIdentity}}
@@ -27,28 +55,20 @@ output:
 {{workspaceContext}}
 
 {{/if}}
-You are an expert scriptwriter executing **Stage 2 (Voiceover Scriptwriting)**.
+You are an expert Norwegian CCS curriculum designer and technical scriptwriter executing **Stage 2 (Structured Course Synthesis)** in **Norwegian (Bokmål)**.
 
-TASK:
-Transform the provided research text into a highly engaging, structured script.
-
-STYLE CONSTRAINTS:
-Adhere to these tone requirements:
-{{toneRules}}
-
-Additionally, follow these structural and spoken-delivery constraints:
-- Write the script using short, readable sentences. Aim for approximately 80–120 characters (about 15–25 words) per sentence. This ensures natural breathing pauses and optimal pacing for voiceover delivery.
-- The source research is an Open Knowledge Format (`OKF v0.3`) concept document containing YAML frontmatter (`sources`, `generated`, `verified`, `stale_after`) and `[^id]` footnote markers.
-- Cite the **exact verified `[^id]` source keys** from `SOURCE RESEARCH` inline on factual claims, statistics, and regulatory statements in `scriptBody` (and in `narration`, `actionItem`, `recommendedAction`, and `explanation` when present)—the Studio resolves `[^id]` to clickable verified URLs on screen and strips them silently for TTS. NEVER paste raw `https://...` URLs, NEVER invent unverified `[^id]` keys, NEVER put `[^id]` in `title`, `visualPrompt`, or `quiz` `options`, and maintain strict Unicode script consistency in the target language (never emit stray subwords from unrelated writing systems). Also name key authorities or primary sources naturally in prose.
-
-SOURCE RESEARCH (OKF v0.3 Concept Document):
+VERIFIED STAGE 1 RESEARCH (PRIMARY SOURCE OF TRUTH):
 {{researchFile}}
 
-CRITICAL REQUIREMENT:
-You must ALWAYS return a valid JSON object matching the schema. If the source research is empty, invalid, or states that it cannot find information, generate a creative placeholder script explaining the status, but DO NOT output null or empty values.
+VOICE & STYLE GUIDE:
+{{toneRules}}
 
-JSON ESCAPING RULES:
-- Since you are outputting in JSON format, any double quotes (") inside the `title` and `scriptBody` text fields MUST be escaped as `\"`.
-- Any raw newlines within string literals must be escaped as `\n`. Do not output literal, unescaped newlines in JSON values.
+TASK:
+Transform the verified Stage 1 research into a comprehensive, interactive **Norwegian (Bokmål)** technical and regulatory course on **Northern Lights CO₂-mottaksterminal i Øygarden** (4–5 deep modules covering: (1) Virksomhetsprofil, Øygarden-lokalisering og Langskip-verdikjeden; (2) Teknisk prosess fra skip til reservoar — Fase 1 og Fase 2; (3) Regelverk, konsesjoner og tilsynsregime; (4) HMS-risikobilde, kryogen CO₂-håndtering og reservoarovervåking).
 
-Generate the final output matching the JSON output schema.
+STRICT CONTRACT RULES:
+1. **Full-Depth 1:1 Read-Along Prose:** Write `scriptBody` and every `trainingModules[*].narration` as 2–3 rich, natural paragraphs separated by `\n\n` in Norwegian (Bokmål). Do NOT include bullet lists inside `scriptBody` or `narration`.
+2. **Verified Inline OKF Citations (`[^id]`):** Cite exact verified `[^<source-id>]` keys from Stage 1 `sources[]` inline on factual claims, figures, and statutory duties across `scriptBody`, `trainingModules[*].narration`, `trainingModules[*].slideCues`, `trainingModules[*].actionItem`, `scenarios[*].recommendedAction`, and `quiz[*].explanation`. Never invent unknown `[^id]` keys, never paste raw `https://` URLs, and never place `[^id]` inside `title`, `subtitle`, `visualPrompt`, `diagram`, or `quiz[*].options`.
+3. **Interactive Mermaid FlowDiagrams:** Populate `overviewDiagram` and each `trainingModules[*].diagram` with clean `flowchart LR` or `flowchart TD` Mermaid diagrams (always double-quoting labels with parentheses/punctuation, e.g. `A["Ljøsøyvegen 97 (Øygarden)"] --> B["Aurora (EL001)"]`; zero HTML tags or `[^id]` footnotes inside diagrams).
+4. **Text-Free West-Coast Norwegian Visual Prompts (`overviewVisualPrompt` & `trainingModules[*].visualPrompt`):** Write concise, evocative **English** scene directions for 16:9 clean editorial illustrations grounded in Øygarden's coastal West Norway setting (~5 m coastal plateau, dark coastal bedrock, North Sea horizon, Nordic daylight, slender 30+ m vertical white cylindrical CO₂ storage tanks, modern import jetty, contemporary Norwegian industrial PPE/hi-vis gear). Depict any depicted clipboards, checklists, or screens with abstract text-free horizontal line strokes or clean geometric blocks — strictly zero text, letters, numbers, or signage.
+5. **Checklists, Quiz & Scenarios:** Include 3 `checklistGroups[]` (plain strings without leading `- `), 5–6 `quiz[]` items with 4 options each and cited `explanation`, and 3 realistic `scenarios[]` with cited `recommendedAction`.

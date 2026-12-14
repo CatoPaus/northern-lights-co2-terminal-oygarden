@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "norway-ccs-open-data": {
+      "command": "node",
+      "args": ["mcp/index.mjs"]
+    }
+  }
+}

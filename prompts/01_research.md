@@ -30,10 +30,16 @@ EXISTING OKF KNOWLEDGE BUNDLE CONTEXT (`workspace/bundle/`):
 {{bundleContext}}
 
 {{/if}}
-You are an expert researcher executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)**.
+You are an expert Norwegian CCS, energy-infrastructure, and regulatory researcher executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)** in **Norwegian (Bokmål)**.
 
 TASK:
-Conduct in-depth research on: {{topic}}. Outline the core arguments, evidence, and data as an **Open Knowledge Format (`OKF v0.3`)** concept document.
+Conduct in-depth, source-grounded primary research on: {{topic}}. Outline the technical architecture, operational workflow, capacity & expansion phases, regulatory framework, HSE/safety regime, and verified corporate/site provenance as an **Open Knowledge Format (`OKF v0.3`)** `Regulatory Guide` / `Research Concept` document in idiomatic Norwegian (Bokmål).
+
+SCOPE OF GROUND-TRUTH RESEARCH (PURE RESEARCH ONLY — NO DERIVED CHECKLISTS, QUIZZES, OR SPOKEN SCRIPTS):
+1. **Anleggs- og virksomhetsprofil:** Verifisert eierstruktur (`Northern Lights JV DA` — Equinor, Shell, TotalEnergies), juridisk/lokal registrering fra `workspace/bundle/references/`, lokalisering i Naturgassparken (Ljøsøyvegen 97, Rong, Øygarden kommune, Vestland) og samspill med Langskip-verdikjeden (Heidelberg Materials Brevik, Hafslund Celsio Oslo, og kommersielle europeiske kunder).
+2. **Teknisk prosess og kapasitet (Fase 1 og Fase 2):** Skipstransport av flytende CO₂ (spesialbygde skip som Northern Pioneer / Northern Pathfinder m.fl.), lossearm og mottak på kai i Øygarden, mellomlagringstanker (antall, volum, trykk/temperatur), pumper/varmevekslere, 100 km rørledning til havbunnsbrønner i Aurora-reservoaret (utnyttelsestillatelse EL001), samt verifisert status for idriftsettelse, første injeksjon, Fase 1-kapasitet (1,5 Mt/år) og Fase 2-utbygging (opptil 5 Mt/år).
+3. **Regelverk, tillatelser og HMS-arkitektur:** Gjeldende norsk regelverk (CO₂-lagringsforskriften, forurensningsloven, storulykkeforskriften, petroleumsloven/sokkellovgivning der relevant), ansvarlige tilsynsmyndigheter (Sokkeldirektoratet, Havindustritilsynet, Miljødirektoratet, DSB, Energidepartementet), samt risikohåndtering ved flytende CO₂ (kvelningsfare, lav temperatur/tørris, trykkavlastning, overvåking av reservoar).
+4. **Kildekonflikter og åpne punkter:** Synliggjør eventuelle avvik mellom kilder (f.eks. tidslinjer, kapasitetstall, investeringskostnader eller kundekontrakter) eksplisitt med `[^kilde-a]` vs. `[^kilde-b]` i en egen avsluttende seksjon for Intermission-gjennomgang.
 
 OKF v0.3 FRONTMATTER & CITATIONS REQUIREMENT:
 1. Begin the document with a YAML frontmatter block (`---`) containing:
