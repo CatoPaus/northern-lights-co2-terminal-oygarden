@@ -1,3 +1,3 @@
 # Research Concept
 
-* [Northern Lights CO₂-mottaksterminal i Øygarden: teknisk arkitektur, Fase 1 og Fase 2, regelverk og HMS](northern-lights-co-mottaksterminal-i-oygarden.md) - Kildeverifisert teknisk, operasjonell og regulatorisk analyse av Northern Lights JV DAs mottaksterminal for flytende CO₂ i Øygarden, rørtransport og permanent geologisk lagring i Aurora-reservoaret (EL001) gjennom Fase 1 og Fase 2.
+* [Northern Lights CO₂-mottaksterminal i Øygarden: Teknisk arkitektur, drift, regulering og fase 1–2-utbygging](northern-lights-co-mottaksterminal-i-oygarden.md) - Faktabasert teknisk og regulatorisk referanseanalyse av Northern Lights JV DAs CO₂-mottaksterminal i Øygarden, maritim logistikk, eksportrørledning, lagringskomplekset Aurora (EL001) og kapasitetsutvidelsen fra Fase 1 til Fase 2.

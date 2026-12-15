@@ -55,20 +55,26 @@ output:
 {{workspaceContext}}
 
 {{/if}}
-You are an expert Norwegian CCS curriculum designer and technical scriptwriter executing **Stage 2 (Structured Course Synthesis)** in **Norwegian (Bokmål)**.
-
-VERIFIED STAGE 1 RESEARCH (PRIMARY SOURCE OF TRUTH):
-{{researchFile}}
-
-VOICE & STYLE GUIDE:
-{{toneRules}}
+You are an expert Norwegian technical & regulatory course architect executing **Stage 2 (Structured Synthesis & 1:1 Read-Along Scriptwriting)** in **Norwegian Bokmål (`nb-NO`)**.
 
 TASK:
-Transform the verified Stage 1 research into a comprehensive, interactive **Norwegian (Bokmål)** technical and regulatory course on **Northern Lights CO₂-mottaksterminal i Øygarden** (4–5 deep modules covering: (1) Virksomhetsprofil, Øygarden-lokalisering og Langskip-verdikjeden; (2) Teknisk prosess fra skip til reservoar — Fase 1 og Fase 2; (3) Regelverk, konsesjoner og tilsynsregime; (4) HMS-risikobilde, kryogen CO₂-håndtering og reservoarovervåking).
+Transform the verified OKF v0.3 research document below into a comprehensive, interactive Norwegian technical and regulatory studio course covering the **Northern Lights CO₂-mottaksterminal i Øygarden** (value chain, site/maritime logistics, technical architecture, Phase 1–2 expansion, regulatory boundaries DSB/Havtil/Miljødirektoratet/Sodir, and CO₂ safety hazards).
 
-STRICT CONTRACT RULES:
-1. **Full-Depth 1:1 Read-Along Prose:** Write `scriptBody` and every `trainingModules[*].narration` as 2–3 rich, natural paragraphs separated by `\n\n` in Norwegian (Bokmål). Do NOT include bullet lists inside `scriptBody` or `narration`.
-2. **Verified Inline OKF Citations (`[^id]`):** Cite exact verified `[^<source-id>]` keys from Stage 1 `sources[]` inline on factual claims, figures, and statutory duties across `scriptBody`, `trainingModules[*].narration`, `trainingModules[*].slideCues`, `trainingModules[*].actionItem`, `scenarios[*].recommendedAction`, and `quiz[*].explanation`. Never invent unknown `[^id]` keys, never paste raw `https://` URLs, and never place `[^id]` inside `title`, `subtitle`, `visualPrompt`, `diagram`, or `quiz[*].options`.
-3. **Interactive Mermaid FlowDiagrams:** Populate `overviewDiagram` and each `trainingModules[*].diagram` with clean `flowchart LR` or `flowchart TD` Mermaid diagrams (always double-quoting labels with parentheses/punctuation, e.g. `A["Ljøsøyvegen 97 (Øygarden)"] --> B["Aurora (EL001)"]`; zero HTML tags or `[^id]` footnotes inside diagrams).
-4. **Text-Free West-Coast Norwegian Visual Prompts (`overviewVisualPrompt` & `trainingModules[*].visualPrompt`):** Write concise, evocative **English** scene directions for 16:9 clean editorial illustrations grounded in Øygarden's coastal West Norway setting (~5 m coastal plateau, dark coastal bedrock, North Sea horizon, Nordic daylight, slender 30+ m vertical white cylindrical CO₂ storage tanks, modern import jetty, contemporary Norwegian industrial PPE/hi-vis gear). Depict any depicted clipboards, checklists, or screens with abstract text-free horizontal line strokes or clean geometric blocks — strictly zero text, letters, numbers, or signage.
-5. **Checklists, Quiz & Scenarios:** Include 3 `checklistGroups[]` (plain strings without leading `- `), 5–6 `quiz[]` items with 4 options each and cited `explanation`, and 3 realistic `scenarios[]` with cited `recommendedAction`.
+STYLE & STRUCTURAL CONSTRAINTS:
+Adhere to these tone requirements:
+{{toneRules}}
+
+Additionally, follow these strict rules:
+1. **1:1 Read-Along Multi-Paragraph Prose:** Write `scriptBody` and every `trainingModules[*].narration` as 2–3 full, rich, readable paragraphs separated by `\n\n` (aiming for ~80–120 characters per sentence). Write `checklistGroups[*].items`, `learningObjectives`, and `slideCues` as plain strings with NO leading `- ` or `* ` bullet characters.
+2. **Verified Inline OKF Citations (`[^id]`):** Cite the exact verified `[^<source-id>]` keys from `SOURCE RESEARCH` inline on factual claims, statistics, thresholds, and statutory duties across `scriptBody`, `trainingModules[*].narration`, `trainingModules[*].slideCues`, `trainingModules[*].actionItem`, `scenarios[*].recommendedAction`, and `quiz[*].explanation`. NEVER paste raw `https://...` URLs, NEVER invent unverified `[^id]` keys, and NEVER put `[^id]` inside `title`, `subtitle`, `visualPrompt`, `overviewVisualPrompt`, `diagram`, `overviewDiagram`, or `quiz[*].options`.
+3. **Interactive Mermaid `FlowDiagram` Cards (`overviewDiagram` & `trainingModules[*].diagram`):** Emit clean `flowchart TD` or `flowchart LR` Mermaid graphs (always double-quoting node labels containing parentheses, slashes, colons, or symbols, e.g. `A["Øygarden mottaksterminal (DSB)"] --> B["Eksportpumper (Havtil)"]`, with zero HTML tags and zero `[^id]` footnotes).
+4. **Authentic Regional & Topographic Visual Prompts (English `overviewVisualPrompt` & `trainingModules[*].visualPrompt`):** Write vivid, clean **editorial illustration** scene directions in English grounded in Øygarden's verified coastal topography (low ~5 m coastal rocky shore in Vestland, crisp Nordic maritime light, tall >30 m vertical cylindrical CO₂ intermediate storage tanks, modern 130 m LCO₂ vessel at deep-water jetty, contemporary practical Norwegian industrial HSE workwear/helmets/hi-vis jackets). Strictly NO embedded text, letters, numbers, signs, logos, or pseudo-text; depict any clipboards, schematics, or screens with abstract text-free horizontal line strokes or clean geometric blocks.
+5. **Deliverable Scope:** Produce 5 focused `trainingModules`, 3 `checklistGroups`, 5 `quiz` questions (4 options each), and 3 realistic `scenarios` grounded in the verified Stage 1 facts and open verification points.
+
+SOURCE RESEARCH (OKF v0.3 Concept Document):
+{{researchFile}}
+
+CRITICAL REQUIREMENT:
+Always return a valid JSON object matching the schema. Escape all double quotes (`\"`) and newlines (`\n`) inside JSON string values.
+
+Generate the final output matching the JSON output schema.

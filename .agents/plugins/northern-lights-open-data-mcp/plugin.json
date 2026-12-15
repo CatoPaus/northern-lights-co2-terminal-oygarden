@@ -1,0 +1,8 @@
+{
+  "name": "northern-lights-open-data-mcp",
+  "displayName": "Northern Lights Open Data MCP (Brreg, Kartverket & Lovdata)",
+  "description": "Zero-dependency Norwegian Open Data MCP plugin syncing Northern Lights JV DA (Brønnøysundregistrene), Øygarden terminal site/elevation/cadastral data (Kartverket), and CO2 storage & Seveso regulations (Lovdata Open Data) into OKF v0.3 references.",
+  "author": "Open Knowledge Studio",
+  "homepage": "https://data.brreg.no/",
+  "repository": "https://github.com/CatoPaus/open-knowledge-studio"
+}
