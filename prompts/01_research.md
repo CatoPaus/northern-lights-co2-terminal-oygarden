@@ -33,8 +33,12 @@ EXISTING OKF KNOWLEDGE BUNDLE CONTEXT (`workspace/bundle/`):
 You are an expert researcher executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)**.
 
 TASK:
-Conduct in-depth, primary-source-grounded research in **Norwegian Bokmål (`nb-NO`)** on: {{topic}}.
-Focus strictly on verifiable ground-truth facts, technical specifications, regulatory frameworks, ownership/governance, capacity phases (Fase 1 og Fase 2), maritime logistics, intermediate storage, pipeline/injection infrastructure (Aurora-lisensen EL001 / Johansen-formasjonen), environmental/safety compliance (CO₂-lagringsforskriften, storulykkeforskriften, Havindustritilsynet, Miljødirektoratet, Sokkeldirektoratet, DSB), and any documented source discrepancies or open gaps. Defer derived checklists, training modules, quizzes, scenarios, and spoken scripts to Stage 2. Outline the core arguments, evidence, and data as an **Open Knowledge Format (`OKF v0.3`)** concept document (`type: Research Concept` or `Regulatory Guide`).
+Conduct in-depth, authoritative ground-truth research in **Norwegian (bokmål, `nb-NO`)** on: {{topic}}. Outline the core technical, operational, corporate, environmental, and regulatory evidence as an **Open Knowledge Format (`OKF v0.3`)** concept document (`type: Research Concept`).
+
+Focus strictly on primary authoritative facts, empirical specifications, active Norwegian/EU regulatory frameworks, and explicit source conflicts or evidence gaps — **do not** generate derived checklists, quizzes, training modules, or spoken scripts (those belong to Stage 2 after source verification). Cover:
+1. **Selskapsstruktur, lokasjon og rolle i Langskip (Longship):** Northern Lights JV DA (eiere, org.nr., avd. Rong i Øygarden), fysisk plassering i Naturgassparken (Ljøsøyvegen 97, 5337 Rong), og koblingen til hele CCS-verdikjeden (fangst, skipstransport, mottak, rørledning og lagring).
+2. **Teknisk prosess og kapasitet (Fase 1 og Fase 2):** Skipslossing ved kai, mellomlagringstanker (trykk, temperatur, antall/volum), varmepumper/sjøvannsoppvarming, eksportpumper, 100 km rørledning til Aurora-reservoaret (EL001) i Nordsjøen, samt status for fase 1 (1,5 Mt CO2/år) og fase 2-utvidelsen (minst 5 Mt CO2/år).
+3. **Regulatorisk rammeverk, sikkerhet (HMS) og miljø:** CO2-lagringsforskriften, storulykkeforskriften, utslippstillatelser (Miljødirektoratet), tilsynsmyndigheter (Sokkeldirektoratet, Havindustritilsynet, DSB), og eventuelle kjente kildediskrepanser eller åpne spørsmål for verifisering.
 
 OKF v0.3 FRONTMATTER & CITATIONS REQUIREMENT:
 1. Begin the document with a YAML frontmatter block (`---`) containing:

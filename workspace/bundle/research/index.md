@@ -1,3 +1,3 @@
 # Research Concept
 
-* [Northern Lights CO₂-mottaksterminal i Øygarden: Teknisk arkitektur, drift, regulering og fase 1–2-utbygging](northern-lights-co-mottaksterminal-i-oygarden.md) - Faktabasert teknisk og regulatorisk referanseanalyse av Northern Lights JV DAs CO₂-mottaksterminal i Øygarden, maritim logistikk, eksportrørledning, lagringskomplekset Aurora (EL001) og kapasitetsutvidelsen fra Fase 1 til Fase 2.
+* [Northern Lights CO2-terminalen i Øygarden: Teknisk prosess, kapasitet, sikkerhet og regulering i Langskip CCS](northern-lights-co2-terminalen-i-oygarden.md) - Teknisk, selskapsrettslig, sikkerhetsmessig og regulatorisk grunnlagsdokumentasjon for Northern Lights JV DAs CO2-mottaksterminal i Naturgassparken (Øygarden) og rørlednings-/lagringsinfrastrukturen i Aurora-reservoaret (EL001) under Langskip CCS.

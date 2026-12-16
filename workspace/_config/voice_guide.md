@@ -1,6 +1,6 @@
 # Layer 3: Brand Voice & Pacing Guide (`voice_guide.md`)
 
-- **Språk og tone:** Skriv på naturlig, presis og engasjerende **norsk bokmål (`nb-NO`)** med en faglig trygg, saklig og tilgjengelig formidlingsstil.
-- **Teknisk presisjon:** Forklar fagbegreper (som *mellomlagring*, *énfase væsketilstand*, *umbilical*, *storulykkeforskriften* og *utnyttelsestillatelse EL001*) konkret og forankret i verifiserte tall og myndighetsvedtak fra Steg 1.
-- **Handlingsretting:** Fremhev praktiske sikkerhetsbarrierer, myndighetsgrenser (DSB vs. Havtil vs. Miljødirektoratet) og konkrete operative tiltak i Øygarden.
-- **Lese- og lytterytme (1:1 read-along):** Bruk aktive setninger på ca. 80–120 tegn, tydelige avsnitt (`\n\n`) og naturlige overganger slik at tekst og lydopplesning flyter sømløst sammen.
+- **Språk og tone:** Skriv på klart, autoritativt og naturlig **norsk bokmål (`nb-NO`)** rettet mot tekniske rådgivere, industriaktører, sikkerhetsansvarlige og myndighetskontakt.
+- **Presisjon og forankring:** Forklar tekniske prosessparametere (trykk, temperatur, reservoargeologi) og regulatoriske skillelinjer (CO2-lagringsforskriften, CO2-sikkerhetsforskriften, farlig stoff § 17 vs. storulykkeforskriften) presist og konkret med direkte forankring i de verifiserte Stage 1-kildene.
+- **Handlingsrettet struktur:** Gi tydelige operasjonelle sjekkpunkter, konkrete beslutningsscenarioer og klare faglige konklusjoner.
+- **Lesbarhet og muntlig rytme:** Bruk aktivt språk, naturlige overganger og 2–3 fyldige avsnitt per modul (ca. 80–120 tegn per setning) slik at teksten fungerer 1:1 både til lesing og opplesing i Studio.
