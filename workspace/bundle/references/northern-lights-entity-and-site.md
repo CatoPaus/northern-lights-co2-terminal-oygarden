@@ -14,37 +14,37 @@ sources:
     title: Brønnøysundregistrene — NORTHERN LIGHTS JV DA AVD RONG (935493161)
     mime_type: application/json
     retrieved_at: 2026-12-15T15:46:59Z
-    x-content-sha256: 721e0ae42088b98a6c12ee20545a63ec73021261481565ef4674fd00c6e48a6c
+    x-okstudio-content-sha256: 721e0ae42088b98a6c12ee20545a63ec73021261481565ef4674fd00c6e48a6c
   - id: brreg-enhet-nl-jv
     resource: https://data.brreg.no/enhetsregisteret/api/enheter/926655779
     title: Brønnøysundregistrene — NORTHERN LIGHTS JV DA (926655779)
     mime_type: application/json
     retrieved_at: 2026-12-15T15:46:59Z
-    x-content-sha256: b7b38e1ac9ead953bb74c36541a542a7ba3eb0a4496bff31aae39b8f1f9e0ec6
+    x-okstudio-content-sha256: b7b38e1ac9ead953bb74c36541a542a7ba3eb0a4496bff31aae39b8f1f9e0ec6
   - id: kartverket-adresse-ljosoyvegen-97
     resource: https://ws.geonorge.no/adresser/v1/sok?kommunenummer=4626&adressenavn=Lj%C3%B8s%C3%B8yvegen&nummer=97
     title: Kartverket Adressesøk — Ljøsøyvegen 97, Øygarden (4626)
     mime_type: application/json
     retrieved_at: 2026-12-15T15:46:59Z
-    x-content-sha256: ae0cb4644d897da339a86fc78c048309c9d09a017b7682e5de798b3c8cef7531
+    x-okstudio-content-sha256: ae0cb4644d897da339a86fc78c048309c9d09a017b7682e5de798b3c8cef7531
   - id: kartverket-hoydedata-dtm1
     resource: https://ws.geonorge.no/hoydedata/v1/datakilder/dtm1/punkt?nord=60.555667&ost=4.885845&koordsys=4258
     title: Kartverket Høydedata (DTM1) — Ljøsøyvegen 97, Øygarden
     mime_type: application/json
     retrieved_at: 2026-12-15T15:46:59Z
-    x-content-sha256: 18f0f7cf252a1868157de621319fe0c083ee609b3c54004aa672ad7603b89481
+    x-okstudio-content-sha256: 18f0f7cf252a1868157de621319fe0c083ee609b3c54004aa672ad7603b89481
   - id: kartverket-hoydedata-dom1
     resource: https://ws.geonorge.no/hoydedata/v1/datakilder/dom1/punkt?nord=60.555667&ost=4.885845&koordsys=4258
     title: Kartverket Høydedata (DOM1) — Ljøsøyvegen 97, Øygarden
     mime_type: application/json
     retrieved_at: 2026-12-15T15:46:59Z
-    x-content-sha256: 282f22f2aeb0f5fb99ae3ee7c5ef744e6602b916599644ac5974f89ca933b59e
+    x-okstudio-content-sha256: 282f22f2aeb0f5fb99ae3ee7c5ef744e6602b916599644ac5974f89ca933b59e
   - id: kartverket-matrikkel-wfs
     resource: https://wfs.geonorge.no/skwms1/wfs.matrikkelen-bygningspunkt?service=WFS&version=2.0.0&request=GetFeature&typeNames=app:Bygning&bbox=4.883203,60.552948,4.889203,60.556948,CRS:84
     title: Kartverket Matrikkelen Bygningspunkt WFS — Ljøsøyvegen 97, Øygarden
     mime_type: application/xml
     retrieved_at: 2026-12-15T15:46:59Z
-    x-content-sha256: 8b81413ec035c88b296ff9ae4b767c52b307d8470702442d940ed54db35d4cbe
+    x-okstudio-content-sha256: 8b81413ec035c88b296ff9ae4b767c52b307d8470702442d940ed54db35d4cbe
 x-license: NLOD 2.0 (Brønnøysundregistrene / Kartverket)
 ---
 

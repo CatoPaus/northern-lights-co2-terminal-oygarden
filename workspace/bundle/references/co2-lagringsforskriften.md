@@ -14,7 +14,7 @@ sources:
     title: Forskrift om utnyttelse av undersjøiske reservoarer på kontinentalsokkelen til lagring av CO2 og om transport av CO2 på kontinentalsokkelen
     mime_type: application/xml
     retrieved_at: 2026-12-15T15:47:00Z
-    x-content-sha256: 651f20048ae7c7e4741b7739682fd227444f20dd8a198771ec9cf9e859600bba
+    x-okstudio-content-sha256: 651f20048ae7c7e4741b7739682fd227444f20dd8a198771ec9cf9e859600bba
 x-license: NLOD 2.0 (Lovdata Open Data)
 ---
 

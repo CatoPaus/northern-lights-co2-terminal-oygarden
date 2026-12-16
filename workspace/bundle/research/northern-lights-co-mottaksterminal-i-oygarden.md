@@ -252,7 +252,7 @@ sources:
     mime_type: text/html
     retrieved_at: 2026-12-15T15:58:59Z
     last_modified: 2026-12-14T08:00:41Z
-x-adjudications:
+x-okstudio-adjudications:
   - id: item-1-mellomlagringstankenes-kapasitet
     number: 1
     kind: open-gap

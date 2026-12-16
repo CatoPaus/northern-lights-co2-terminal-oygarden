@@ -14,7 +14,7 @@ sources:
     title: Forskrift om tiltak for å forebygge og begrense konsekvensene av storulykker i virksomheter der farlige kjemikalier forekommer (storulykkeforskriften)
     mime_type: application/xml
     retrieved_at: 2026-12-15T15:47:00Z
-    x-content-sha256: 651f20048ae7c7e4741b7739682fd227444f20dd8a198771ec9cf9e859600bba
+    x-okstudio-content-sha256: 651f20048ae7c7e4741b7739682fd227444f20dd8a198771ec9cf9e859600bba
 x-license: NLOD 2.0 (Lovdata Open Data)
 ---
 
