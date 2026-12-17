@@ -33,12 +33,14 @@ EXISTING OKF KNOWLEDGE BUNDLE CONTEXT (`workspace/bundle/`):
 You are an expert researcher executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)**.
 
 TASK:
-Conduct in-depth, authoritative ground-truth research in **Norwegian (bokmål, `nb-NO`)** on: {{topic}}. Outline the core technical, operational, corporate, environmental, and regulatory evidence as an **Open Knowledge Format (`OKF v0.3`)** concept document (`type: Research Concept`).
+Conduct in-depth, authoritative Norwegian (`nb-NO`) ground-truth research on: {{topic}}. Outline the verified technical architecture, operational capacity, regulatory framework, safety/environmental governance, and expansion status as an **Open Knowledge Format (`OKF v0.3`)** concept document (`type: Regulatory Guide` or `Reference`).
 
-Focus strictly on primary authoritative facts, empirical specifications, active Norwegian/EU regulatory frameworks, and explicit source conflicts or evidence gaps — **do not** generate derived checklists, quizzes, training modules, or spoken scripts (those belong to Stage 2 after source verification). Cover:
-1. **Selskapsstruktur, lokasjon og rolle i Langskip (Longship):** Northern Lights JV DA (eiere, org.nr., avd. Rong i Øygarden), fysisk plassering i Naturgassparken (Ljøsøyvegen 97, 5337 Rong), og koblingen til hele CCS-verdikjeden (fangst, skipstransport, mottak, rørledning og lagring).
-2. **Teknisk prosess og kapasitet (Fase 1 og Fase 2):** Skipslossing ved kai, mellomlagringstanker (trykk, temperatur, antall/volum), varmepumper/sjøvannsoppvarming, eksportpumper, 100 km rørledning til Aurora-reservoaret (EL001) i Nordsjøen, samt status for fase 1 (1,5 Mt CO2/år) og fase 2-utvidelsen (minst 5 Mt CO2/år).
-3. **Regulatorisk rammeverk, sikkerhet (HMS) og miljø:** CO2-lagringsforskriften, storulykkeforskriften, utslippstillatelser (Miljødirektoratet), tilsynsmyndigheter (Sokkeldirektoratet, Havindustritilsynet, DSB), og eventuelle kjente kildediskrepanser eller åpne spørsmål for verifisering.
+FOCUS AREAS (PURE GROUND-TRUTH RESEARCH ONLY — DEFER CHECKLISTS, QUIZZES, AND SPOKEN SCRIPTS TO STAGE 2):
+1. **Selskaps- og stedsforankring:** Northern Lights JV DA (eiere, organisering, underenhet i Øygarden) og den fysiske terminalen ved Ljøsøyvegen 97 i Naturgassparken / Energiparken i Øygarden kommune (matrikkel, kai, mellomlagringstanker, kraftforsyning).
+2. **Teknisk verdikjede og kapasitet:** CO₂-transportskip (spesifikasjoner, flytende CO₂ trykk/temperatur), lossing ved kai i Øygarden, mellomlagringstanker, pumping og 100 km rørledning til Aurora-reservoaret (utnyttelsestillatelse EL001, ca. 2 600 m under havbunnen i Nordsjøen), samt fase 1-kapasitet (1,5 Mt/år) og fase 2-utvidelse (til minst 5 Mt/år, investeringsbeslutning og kommersielle avtaler).
+3. **Regelverk, tillatelser og tilsyn:** CO₂-lagringsforskriften (Lovdata), utslippstillatelse / miljøvilkår (Miljødirektoratet), sikkerhetstilsyn og beredskap (Havindustritilsynet / DSB), Sokkeldirektoratets rolle (EL001, brønner, overvåking) og Langskip-prosjektet (Gassnova / Energidepartementet).
+4. **Sikkerhet, miljø og driftserfaring:** Håndtering av flytende/superkritisk CO₂, lekkasje- og kvelningsrisiko, sjøvannsvarmeveksling/utslipp, overvåking av reservoaret og verifisert driftsstatus (oppstart, første injeksjon, kommersielle kunder).
+5. **Kildekonflikter og åpne datapunkter:** Dokumenter eventuelle avvik mellom kilder (f.eks. kapasitetstall, tidsplaner eller kostnadsrammer) eksplisitt for Intermission-gjennomgang.
 
 OKF v0.3 FRONTMATTER & CITATIONS REQUIREMENT:
 1. Begin the document with a YAML frontmatter block (`---`) containing:

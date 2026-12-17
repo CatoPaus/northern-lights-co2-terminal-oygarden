@@ -5,7 +5,7 @@
 > - **🕸️ OKF v0.3 Compounding Provenance Graph:** [https://catopaus.github.io/northern-lights-co2-terminal-oygarden/viz.html](https://catopaus.github.io/northern-lights-co2-terminal-oygarden/viz.html)
 > - **🧬 Built Autonomously With:** [`CatoPaus/open-knowledge-studio`](https://github.com/CatoPaus/open-knowledge-studio) (`ICM` · `OKF v0.3` · `A2UI v1.0` · `gemini-decision-2` · `0` runtime npm dependencies)
 
-Autonomous **OKF v0.3 + A2UI v1.0** technical & regulatory studio covering the **Northern Lights JV DA** CO₂ receiving terminal in Energiparken (Øygarden), subsea export pipeline, and permanent geological storage in the **Aurora (`EL001`)** reservoir (Phase 1 `1.5 Mt/yr` → Phase 2 `≥ 5 Mt/yr`). Grounded in **50 live-verified primary sources** + **4 Open-Data `type: Reference` concepts** (Lovdata `CO₂-lagringsforskriften` & `Storulykkeforskriften`, Brønnøysundregistrene, Kartverket Matrikkel WFS & `DTM1`/`DOM1` LiDAR, Havindustritilsynet, Miljødirektoratet, Regjeringen) with **5 text-free `16:9` `1K` illustrations** (`PDM-1.0` open-media pressure-manifold reference), **12.9 minutes of locked dual-voice Norwegian (`nb-NO`) studio narration** (`gemini-decision-2` Audio QA verified), **5 interactive Mermaid flowcharts**, and **21 in-Studio `48 KB` ISO 32000-1 PDF verifiers**.
+Autonomous **OKF v0.3 + A2UI v1.0** technical & regulatory studio covering the **Northern Lights JV DA** CO₂ receiving terminal in Energiparken (Øygarden), subsea export pipeline, and permanent geological storage in the **Aurora (`EL001`)** reservoir (Phase 1 `1.5 Mt/yr` → Phase 2 `≥ 5 Mt/yr`).
 
 ---
 ## Underlying Engine — Open Knowledge Studio (`ICM` · `OKF v0.3` · `A2UI v1.0`)

@@ -1,20 +1,20 @@
 {
   "assets": [
     {
-      "file": "open_openverse_module_02_20130618_rd_lsc_0289_38ee9196.jpg",
+      "file": "open_commons_module_04_pressure_tanks_under_construction_ebfffe0c.jpg",
       "slots": [
-        "module_02"
+        "module_04"
       ],
-      "license": "PDM-1.0",
-      "title": "20130618-RD-LSC-0289",
-      "author": "USDAgov",
-      "sourceUrl": "https://www.flickr.com/photos/41284017@N08/9407108872",
-      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "provider": "openverse",
+      "license": "CC0-1.0",
+      "title": "Pressure tanks under construction",
+      "author": "W.carter",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pressure_tanks_under_construction.jpg",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "provider": "commons",
       "mimeType": "image/jpeg",
-      "bytes": 192160,
-      "sha256": "38ee9196a9f334566c2916aed2a1e8cf21df2f0d7af4f92ef9bf684effcd9124",
-      "retrievedAt": "2026-12-16T09:59:59.947Z"
+      "bytes": 351585,
+      "sha256": "ebfffe0ccc9eab547ca07b64496046b9ccbee3cdd15bd999339953abac29f38e",
+      "retrievedAt": "2026-12-17T06:22:43.681Z"
     }
   ]
 }

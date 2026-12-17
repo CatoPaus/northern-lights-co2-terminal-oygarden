@@ -1,6 +1,6 @@
-# Layer 3: Brand Voice & Pacing Guide (`voice_guide.md`)
+# Layer 3: Brand Voice & Pacing Guide (`voice_guide.md`) — Northern Lights Øygarden (`nb-NO`)
 
-- **Språk og tone:** Skriv på klart, autoritativt og naturlig **norsk bokmål (`nb-NO`)** rettet mot tekniske rådgivere, industriaktører, sikkerhetsansvarlige og myndighetskontakt.
-- **Presisjon og forankring:** Forklar tekniske prosessparametere (trykk, temperatur, reservoargeologi) og regulatoriske skillelinjer (CO2-lagringsforskriften, CO2-sikkerhetsforskriften, farlig stoff § 17 vs. storulykkeforskriften) presist og konkret med direkte forankring i de verifiserte Stage 1-kildene.
-- **Handlingsrettet struktur:** Gi tydelige operasjonelle sjekkpunkter, konkrete beslutningsscenarioer og klare faglige konklusjoner.
-- **Lesbarhet og muntlig rytme:** Bruk aktivt språk, naturlige overganger og 2–3 fyldige avsnitt per modul (ca. 80–120 tegn per setning) slik at teksten fungerer 1:1 både til lesing og opplesing i Studio.
+- **Språk og tone:** Skriv på klart, autoritativt og idiomatisk **norsk bokmål (`nb-NO`)** tilpasset tekniske fagpersoner, regulerings- og HMS-ansvarlige samt kommunale interessenter.
+- **Presisjon:** Skill tydelig mellom rettslig bindende krav (CO₂-lagringsforskriften, CO₂-sikkerhetsforskriften, forurensningsloven, DSB-samtykke) og veiledning/kommersielle vilkår. Bruk eksakte verifiserte tall fra Stage 1.
+- **1:1 lesbarhet og muntlig flyt:** Skriv fulle, velformulerte avsnitt (2–3 avsnitt per del, adskilt med `\n\n`) med naturlige, korte setninger (~80–120 tegn) som fungerer like godt å lese på skjerm som å lytte til i lydstudio.
+- **Handlingsrettet:** Knytt teknisk arkitektur, sikkerhetsbarrierer og fase 2-utvidelse til konkrete sjekklister, scenarioer og operasjonelle tiltak.
