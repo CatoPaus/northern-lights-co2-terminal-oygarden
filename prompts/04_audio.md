@@ -2,12 +2,12 @@
 model: gemini-3.8-flash-tts
 languageCode: "nb-NO"
 dialogueMode: "semantic"
-primarySpeaker: "Veileder"
+primarySpeaker: "Guide"
 primaryVoice: "Sulafat"
-primaryRole: "Varm og tydelig fagformidler for overordnet kontekst, teknisk arkitektur, praktisk forklaring og handlingsrettede råd."
-secondarySpeaker: "Fagspesialist"
+primaryRole: "Varm og tydelig pedagogisk formidler for teknisk oversikt, praktiske forklaringer og hovedpoenger."
+secondarySpeaker: "Specialist"
 secondaryVoice: "Charon"
-secondaryRole: "Rolig, autoritativ regulerings- og sikkerhetsspesialist for bindende lov- og forskriftskrav, sikkerhetsbarrierer, risikoforhold og tilsynsfunn."
+secondaryRole: "Rolig og autoritativ regulatorisk og prosessikkerhetsspesialist for bindende lovkrav, kryogen risiko og kritiske sikkerhetsprosedyrer."
 audioMimeType: "audio/wav"
 sampleRate: 24000
 audioQa: true

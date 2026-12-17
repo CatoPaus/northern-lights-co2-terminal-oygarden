@@ -1,3 +1,3 @@
-# Reference
+# Research Concept
 
-* [Northern Lights CO2-terminalen i Øygarden — Teknisk arkitektur, verdikjede til Aurora (EL001), regelverk og fase 2-utvidelse](northern-lights-co2-terminalen-i-oygarden.md) - Autoritativ teknisk, operasjonell og regulatorisk referanse for Northern Lights JV DAs CO2-mottaksterminal i Øygarden kommune, rørlednings- og injeksjonssystemet til Aurora-reservoaret (EL001) og utvidelsen fra 1,5 til minst 5 millioner tonn CO2 per år.
+* [Northern Lights CO₂-mottaksterminalen i Øygarden: Teknisk infrastruktur, sikkerhet, regulering og geologisk lagring i Aurora-reservoaret (EL001)](northern-lights-co-mottaksterminalen-i-oygarden.md) - Autoritativ teknisk, operasjonell, sikkerhetsmessig og regulatorisk kartlegging av Northern Lights CO₂-mottaksterminalen på Rong i Øygarden og permanent geologisk lagring i Aurora-reservoaret (utnyttelsestillatelse EL001) under Langskip-prosjektet.

@@ -33,14 +33,16 @@ EXISTING OKF KNOWLEDGE BUNDLE CONTEXT (`workspace/bundle/`):
 You are an expert researcher executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)**.
 
 TASK:
-Conduct in-depth, authoritative Norwegian (`nb-NO`) ground-truth research on: {{topic}}. Outline the verified technical architecture, operational capacity, regulatory framework, safety/environmental governance, and expansion status as an **Open Knowledge Format (`OKF v0.3`)** concept document (`type: Regulatory Guide` or `Reference`).
+Conduct in-depth, authoritative ground-truth research in **Norwegian Bokmål (`nb-NO`)** on: {{topic}}. Outline the core technical, operational, safety, environmental, and regulatory facts as an **Open Knowledge Format (`OKF v0.3`)** concept document (`type: Reference` or `Research Concept`).
 
-FOCUS AREAS (PURE GROUND-TRUTH RESEARCH ONLY — DEFER CHECKLISTS, QUIZZES, AND SPOKEN SCRIPTS TO STAGE 2):
-1. **Selskaps- og stedsforankring:** Northern Lights JV DA (eiere, organisering, underenhet i Øygarden) og den fysiske terminalen ved Ljøsøyvegen 97 i Naturgassparken / Energiparken i Øygarden kommune (matrikkel, kai, mellomlagringstanker, kraftforsyning).
-2. **Teknisk verdikjede og kapasitet:** CO₂-transportskip (spesifikasjoner, flytende CO₂ trykk/temperatur), lossing ved kai i Øygarden, mellomlagringstanker, pumping og 100 km rørledning til Aurora-reservoaret (utnyttelsestillatelse EL001, ca. 2 600 m under havbunnen i Nordsjøen), samt fase 1-kapasitet (1,5 Mt/år) og fase 2-utvidelse (til minst 5 Mt/år, investeringsbeslutning og kommersielle avtaler).
-3. **Regelverk, tillatelser og tilsyn:** CO₂-lagringsforskriften (Lovdata), utslippstillatelse / miljøvilkår (Miljødirektoratet), sikkerhetstilsyn og beredskap (Havindustritilsynet / DSB), Sokkeldirektoratets rolle (EL001, brønner, overvåking) og Langskip-prosjektet (Gassnova / Energidepartementet).
-4. **Sikkerhet, miljø og driftserfaring:** Håndtering av flytende/superkritisk CO₂, lekkasje- og kvelningsrisiko, sjøvannsvarmeveksling/utslipp, overvåking av reservoaret og verifisert driftsstatus (oppstart, første injeksjon, kommersielle kunder).
-5. **Kildekonflikter og åpne datapunkter:** Dokumenter eventuelle avvik mellom kilder (f.eks. kapasitetstall, tidsplaner eller kostnadsrammer) eksplisitt for Intermission-gjennomgang.
+Focus strictly on primary authoritative ground-truth facts, active Norwegian/EU statutes and regulations, verified technical specifications, operational milestones (Fase 1 og Fase 2), and explicit source conflicts/gaps — do NOT generate derived checklists, quizzes, training modules, or spoken scripts in Stage 1.
+
+Cover these essential dimensions with primary sources (building on the hydrated Open Data references in `workspace/bundle/references/`):
+1. **Eierskap, organisering og beliggenhet i Øygarden**: Northern Lights JV DA (Equinor, Shell, TotalEnergies), Langskip-prosjektet (Gassnova / Energidepartementet), terminalen ved Naturgassparken / Ljøsøyvegen 97 på Rong i Øygarden.
+2. **Teknisk infrastruktur ved mottaksterminalen**: Kai- og losseanlegg for CO₂-transportskip (bl.a. Northern Pioneer / Northern Pathfinder), 12 sylindriske mellomlagringstanker (kapasitet, trykk, temperatur / flytende CO₂), pumpestasjoner, varmevekslere, kontrollrom og ca. 100 km rørledning ut til brønnhodene i Nordsjøen.
+3. **Geologisk lagring i Aurora-reservoaret (EL001)**: Johansen- og Cook-formasjonene, takbergart (Drake-formasjonen), dybde (~2 600 m under havbunnen), injeksjonsbrønner, overvåking (MMV) og kapasitet (Fase 1: 1,5 Mt/år; Fase 2-utvidelse til min. 5 Mt/år, investeringsbeslutning 2025, kunder som Heidelberg Materials Brevik, Hafslund Celsio, Yara Sluiskil, Ørsted, Stockholm Exergi).
+4. **Regulering, sikkerhet og miljøtilsyn**: CO₂-lagringsforskriften, EU CCS-direktivet (2009/31/EF), tilsynsroller for Havindustritilsynet (Havtil), Sokkeldirektoratet (Sodir) og Miljødirektoratet (utslippstillatelse / forurensningsloven), samt kjemisk/kryogen sikkerhet ved håndtering av flytende CO₂ (kvelningsfare, tørrisdannelse, spredning av tung gass, nødavstengning).
+5. **Kildekonflikter og åpne kunnskapshull**: Synliggjør eventuelle avvik mellom kilder (f.eks. eksakte tall for trykk/temperatur, antall skip, tidsplaner for oppstart/Fase 2, eller kommunale/lokale forhold) tydelig i en egen seksjon for gjennomsyn før Stage 2.
 
 OKF v0.3 FRONTMATTER & CITATIONS REQUIREMENT:
 1. Begin the document with a YAML frontmatter block (`---`) containing:

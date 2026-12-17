@@ -1,8 +1,0 @@
-{
-  "name": "northern-lights-open-data-mcp",
-  "displayName": "Northern Lights Øygarden Open Data MCP",
-  "description": "Keyless Norwegian Open Data sync (Brønnøysundregistrene, Kartverket Adresse/Matrikkelen/Høydedata, and Lovdata) into OKF v0.3 Reference documents for Northern Lights CO2 Terminal in Øygarden.",
-  "author": "Cato-Paus-Skrede",
-  "homepage": "https://github.com/CatoPaus/open-knowledge-studio",
-  "repository": "https://github.com/CatoPaus/open-knowledge-studio"
-}

@@ -2,26 +2,26 @@
   "version": 1,
   "voices": [
     {
-      "fingerprint": "813d6d2d1baaf949",
-      "voiceId": "voice_2u5s1f6zjbkm",
+      "fingerprint": "d8610e36c9034274",
+      "voiceId": "voice_5vot89zki1sd",
       "baseVoice": "Charon",
       "languageCode": "nb-NO",
       "model": "gemini-3.8-flash-tts",
-      "voiceDesignPrompt": "En rolig, autoritativ og artikulert mannlig fagspesialist i 40-årene med en jevn, dyp studiobaryton som snakker norsk bokmål med standard østnorsk riksmålsuttale og presis, ordrett kringkastingsartikulasjon uten nøling.",
+      "voiceDesignPrompt": "En rolig, autoritativ og velartikulert mannlig fagspesialist i 40-årene med en stødig barytonstemme som snakker norsk bokmål med standard østnorsk kringkastingsuttale og ordrett, presis artikulasjon uten nøling.",
       "displayName": "Charon (nb-NO Studio Lock)",
-      "createdAt": "2026-12-17T06:25:22.904Z",
-      "expireTime": "2027-12-17T06:25:11.766423931Z"
+      "createdAt": "2026-12-17T09:56:16.802Z",
+      "expireTime": "2027-12-17T09:56:02.787113947Z"
     },
     {
-      "fingerprint": "bd968cb2b9b6a62d",
-      "voiceId": "voice_p1ln96243hxz",
+      "fingerprint": "1b64f5cd30140973",
+      "voiceId": "voice_zf7b3l5y73e2",
       "baseVoice": "Sulafat",
       "languageCode": "nb-NO",
       "model": "gemini-3.8-flash-tts",
-      "voiceDesignPrompt": "En varm, tydelig og betryggende kvinnelig studioformidler i 30-årene som snakker norsk bokmål med standard østnorsk riksmålsuttale og presis, ordrett kringkastingsartikulasjon i et jevnt og naturlig tempo uten nøling.",
+      "voiceDesignPrompt": "En varm, tydelig og betryggende kvinnelig studioformidler i 30-årene som snakker norsk bokmål med standard østnorsk kringkastingsuttale og ordrett, presis artikulasjon i et jevnt og naturlig tempo uten nøling.",
       "displayName": "Sulafat (nb-NO Studio Lock)",
-      "createdAt": "2026-12-17T06:24:29.839Z",
-      "expireTime": "2027-12-17T06:24:23.925468396Z"
+      "createdAt": "2026-12-17T09:55:11.438Z",
+      "expireTime": "2027-12-17T09:55:04.220438660Z"
     }
   ]
 }

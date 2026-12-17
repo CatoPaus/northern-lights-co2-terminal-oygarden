@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "northern-lights-open-data": {
-      "command": "node",
-      "args": ["mcp/index.mjs"]
-    }
-  }
-}
