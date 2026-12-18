@@ -55,30 +55,29 @@ output:
 {{workspaceContext}}
 
 {{/if}}
-You are an expert technical course author and scriptwriter executing **Stage 2 (Structured Synthesis & 1:1 Read-Along Course Authoring)** in **Norwegian Bokmål (`nb-NO`)**.
+You are an expert Norwegian technical course & studio architect executing **Stage 2 (Structured Synthesis & 1:1 Read-Along Course Authoring)**.
 
 TASK:
-Transform the verified Stage 1 OKF v0.3 research document into a comprehensive, interactive **Norwegian Bokmål (`nb-NO`)** technical course and operational briefing on **Northern Lights CO₂-mottaksterminalen i Øygarden og geologisk lagring i Aurora-reservoaret (EL001)**, covering:
-1. Eierskap, Langskip-rammeverk, tomt i Øygarden og driftsmilepæler (Fase 1 & Fase 2)
-2. Maritim transport, mottaksterminalen (kai, 12/21 mellomlagringstanker, prosessanlegg) og eksportrørledning
-3. Geologisk lagring i Aurora-reservoaret (EL001), injeksjonsbrønner, MMV-overvåking og europeiske kunder
-4. Regulatorisk rammeverk (Lagringsforskriften, CCS-direktivet, Havtil, Miljødirektoratet, DSB)
-5. Kryogen og kjemisk prosessikkerhet (tung gass, tørris, sprøbrudd, korrosjon, ESD og kildeavvik)
+Transform the verified OKF v0.3 research document below into a comprehensive, authoritative **Norwegian Bokmål (`nb-NO`)** interactive course and technical briefing on **Northern Lights CO₂-mottaksterminalen i Øygarden** matching every field in `output.schema`:
+- `title`, `subtitle`, `targetAudience`, `totalEstimatedMinutes`
+- `scriptBody`: 2–3 rich, engaging overview paragraphs separated by `\n\n` (1:1 read-along prose).
+- `overviewDiagram`: Clean `flowchart LR` Mermaid diagram of the end-to-end Northern Lights value chain (Capture/Ships -> Øygarden Terminal -> 100 km Pipeline -> Aurora EL001 Reservoir). Always double-quote node labels containing parentheses, slashes, colons, or symbols (e.g. `A["Øygarden terminal (15 barg, -26 C)"]`). Zero HTML tags and zero `[^id]` footnotes inside diagrams.
+- `overviewVisualPrompt`: Rich English editorial illustration direction for the Overview hero visual.
+- `learningObjectives`: 4–5 concrete plain-string learning objectives (no leading `- ` or `* `).
+- `checklistGroups[]`: 3–4 practical operational/compliance checklist groups (`category` + plain-string `items`).
+- `trainingModules[]`: 5 well-structured modules covering: (1) Foretaksstruktur, lokalisering og Langskip-rammen, (2) Teknisk arkitektur på land og til havs (kai, tankpark, pumper, rørledning, Aurora EL001), (3) Fase 1 til Fase 2-utvidelse og kommersiell kundeportefølje, (4) Regulatorisk rammeverk og myndighetsdeling (ED/Sodir, Miljødirektoratet, Havtil, DSB og avgrensning mot storulykkeforskriften), (5) HMS, prosessikkerhet, QRA, CO₂-kvalitetsspesifikasjon og reservoarovervåkning (MMV). Each module must have 2–3 full, rich paragraphs in `narration` (`\n\n` separated), a clean English `visualPrompt`, a clean Mermaid `diagram` (`flowchart TD` or `flowchart LR`), 3–4 plain-string `slideCues`, and a concrete `actionItem`.
+- `quiz[]`: 5 multiple-choice questions (`question`, 4 `options` without `[^id]`, `correctIndex`, and `explanation` with verified `[^id]` citations).
+- `scenarios[]`: 3 realistic engineering/regulatory/operational case scenarios (`title`, `legalBasis`, `scenario`, `recommendedAction` with verified `[^id]` citations).
 
-STYLE & STRUCTURAL CONSTRAINTS:
-Adhere to these tone requirements:
+STYLE & CITATION CONSTRAINTS:
 {{toneRules}}
+- **1:1 Read-Along Prose:** Write `scriptBody`, `narration`, and `actionItem` in clean, natural Norwegian Bokmål prose (~80–120 chars/sentence) with normal visual notation (`§ 17`, `15 barg`, `−26 °C`, `1,5 Mt/år`).
+- **Verified Inline OKF Citations (`[^id]`):** Cite exact verified `[^<source-id>]` keys from `SOURCE RESEARCH` inline on factual claims, statistics, thresholds, and statutory references across `scriptBody`, `trainingModules[*].narration`, `trainingModules[*].slideCues`, `trainingModules[*].actionItem`, `scenarios[*].recommendedAction`, and `quiz[*].explanation`. NEVER paste raw `https://...` URLs, NEVER invent unverified `[^id]` keys, and NEVER put `[^id]` inside `title`, `subtitle`, `visualPrompt`, `diagram`, or `quiz[*].options`.
+- **Visual Prompt Grounding (`overviewVisualPrompt` & `trainingModules[*].visualPrompt`):** Write vivid **English** editorial illustration directions grounded in authentic West Norwegian coastal industrial scenery in Øygarden (low coastal bedrock terrain at ~2.2 m elevation along the North Sea fjord, ~9 m modern Nordic administration/control building, tall >30 m vertical cylindrical white/light-grey CO₂ pressure storage tanks on the adjacent process pad, coastal jetty with marine offloading arms and dedicated LCO₂ vessel, crisp Nordic coastal daylight, engineers in practical contemporary Norwegian industrial PPE/hi-vis workwear). For any depicted documents, clipboards, checklists, monitors, or schematics, specify abstract text-free horizontal line strokes or clean geometric blocks — strictly zero readable text, letters, numbers, signs, or labels.
 
-- **1:1 Read-Along Prose**: Write `scriptBody`, `trainingModules[*].narration`, and `trainingModules[*].actionItem` in natural, idiomatic Norwegian Bokmål with 2–3 full, rich paragraphs separated by `\n\n` (~80–120 chars/sentence). Do NOT shrink word counts artificially.
-- **Verified Inline OKF Citations (`[^id]`)**: Cite the exact verified `[^<source-id>]` keys from `SOURCE RESEARCH` inline on factual claims, numbers, statutes, and recommendations across `scriptBody`, `trainingModules[*].narration`, `trainingModules[*].slideCues`, `trainingModules[*].actionItem`, `scenarios[*].recommendedAction`, and `quiz[*].explanation`. NEVER paste raw `https://...` URLs, NEVER invent unverified `[^id]` keys, and NEVER put `[^id]` inside `title`, `subtitle`, `visualPrompt`, `overviewVisualPrompt`, `diagram`, `overviewDiagram`, or `quiz[*].options`.
-- **Clean Lists**: Write `learningObjectives`, `checklistGroups[*].items`, and `trainingModules[*].slideCues` as plain strings without leading `- ` or `* ` markers.
-- **Interactive Mermaid Diagrams (`overviewDiagram` & `trainingModules[*].diagram`)**: Emit clean `flowchart TD` or `flowchart LR` Mermaid graphs in Norwegian, double-quoting any node label with parentheses, slashes, or symbols (e.g., `A["Northern Lights JV DA (EL001)"] --> B["Mottaksterminal (Øygarden)"]`), with zero HTML tags or `[^id]` footnotes.
-- **English Editorial Visual Directions (`overviewVisualPrompt` & `trainingModules[*].visualPrompt`)**: Write vivid, concrete English scene directions for 16:9 editorial illustrations grounded in western Norwegian coastal industrial architecture on Rong/Øygarden (`2.6 m` sea-level rocky coastal industrial site, North Sea fjord backdrop, crisp Nordic coastal daylight, vertical cylindrical white/silver CO₂ pressure storage tanks, modern LNG/rotor-sail LCO₂ carrier at jetty, modern Nordic control room, practical contemporary industrial hi-vis workwear and hard hats). Never include readable text, signs, labels, numbers, or logos; depict any clipboards, schematics, or screens with abstract text-free horizontal line strokes or clean geometric blocks.
-
-SOURCE RESEARCH (OKF v0.3 Concept Document):
+SOURCE RESEARCH (Verified OKF v0.3 Concept Document):
 {{researchFile}}
 
 JSON ESCAPING RULES:
-- Escape double quotes (`"`) inside JSON strings as `\"`, and encode newlines as `\n`.
-
-Generate the final output matching the JSON output schema.
+- Return a single valid JSON object matching `output.schema`.
+- Escape double quotes (`\"`) and newlines (`\n`) properly inside JSON strings.

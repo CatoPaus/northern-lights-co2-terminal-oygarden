@@ -2,48 +2,15 @@
   "version": 1,
   "voices": [
     {
-      "fingerprint": "9283ff00ac10e0ee",
-      "voiceId": "voice_9ogvk98jljug",
+      "fingerprint": "5c8b924a33530109",
+      "voiceId": "voice_16kqyw2suqzf",
       "baseVoice": "Charon",
       "languageCode": "nb-NO",
       "model": "gemini-3.8-flash-tts",
-      "voiceDesignPrompt": "En rolig, autoritativ og velartikulert mannlig fagspesialist i 40-årene med en stødig barytonstemme som snakker norsk bokmål med standard østnorsk kringkastingsuttale og ordrett, presis artikulasjon uten nøling.",
+      "voiceDesignPrompt": "En rolig, autoritativ og velartikulert mannlig fagspesialist i 40-årene med en stødig, dyp studiobaryton som snakker norsk bokmål med standard østnorsk kringkastingsuttale og ordrett artikulasjon uten nøling.",
       "displayName": "Charon (nb-NO Studio Lock)",
-      "createdAt": "2026-12-17T14:24:02.426Z",
-      "expireTime": "2027-12-17T14:23:53.997660552Z"
-    },
-    {
-      "fingerprint": "716325f81830ab31",
-      "voiceId": "voice_exlzmti2u8ib",
-      "baseVoice": "Sulafat",
-      "languageCode": "nb-NO",
-      "model": "gemini-3.8-flash-tts",
-      "voiceDesignPrompt": "En varm, tydelig og betryggende kvinnelig studioformidler i 30-årene som snakker norsk bokmål med standard østnorsk kringkastingsuttale og ordrett, presis artikulasjon i et jevnt og naturlig tempo uten nøling.",
-      "displayName": "Sulafat (nb-NO Studio Lock)",
-      "createdAt": "2026-12-17T14:23:39.834Z",
-      "expireTime": "2027-12-17T14:23:33.444746033Z"
-    },
-    {
-      "fingerprint": "d8610e36c9034274",
-      "voiceId": "voice_5vot89zki1sd",
-      "baseVoice": "Charon",
-      "languageCode": "nb-NO",
-      "model": "gemini-3.8-flash-tts",
-      "voiceDesignPrompt": "En rolig, autoritativ og velartikulert mannlig fagspesialist i 40-årene med en stødig barytonstemme som snakker norsk bokmål med standard østnorsk kringkastingsuttale og ordrett, presis artikulasjon uten nøling.",
-      "displayName": "Charon (nb-NO Studio Lock)",
-      "createdAt": "2026-12-17T09:56:16.802Z",
-      "expireTime": "2027-12-17T09:56:02.787113947Z"
-    },
-    {
-      "fingerprint": "1b64f5cd30140973",
-      "voiceId": "voice_zf7b3l5y73e2",
-      "baseVoice": "Sulafat",
-      "languageCode": "nb-NO",
-      "model": "gemini-3.8-flash-tts",
-      "voiceDesignPrompt": "En varm, tydelig og betryggende kvinnelig studioformidler i 30-årene som snakker norsk bokmål med standard østnorsk kringkastingsuttale og ordrett, presis artikulasjon i et jevnt og naturlig tempo uten nøling.",
-      "displayName": "Sulafat (nb-NO Studio Lock)",
-      "createdAt": "2026-12-17T09:55:11.438Z",
-      "expireTime": "2027-12-17T09:55:04.220438660Z"
+      "createdAt": "2026-12-18T07:08:50.836Z",
+      "expireTime": "2027-12-18T07:08:37.906411632Z"
     }
   ]
 }

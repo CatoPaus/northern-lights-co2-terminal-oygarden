@@ -1,0 +1,8 @@
+{
+  "name": "northern-lights-open-data-mcp",
+  "displayName": "Northern Lights Open Data MCP",
+  "description": "Zero-dependency Open Data MCP plugin for Lovdata (NLOD 2.0), Brønnøysundregistrene Enhetsregisteret, and Kartverket Geonorge (Adresse, Matrikkelen Bygningspunkt WFS, Høydedata DTM1/DOM1) hydrating OKF v0.3 Reference files for Northern Lights CO2 Terminal Øygarden.",
+  "author": "ICM Co-Architect",
+  "homepage": "https://api.lovdata.no/",
+  "repository": "https://github.com/CatoPaus/open-knowledge-studio"
+}

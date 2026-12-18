@@ -1,3 +1,3 @@
 # Research Concept
 
-* [Northern Lights CO₂-mottaksterminalen i Øygarden: Teknisk infrastruktur, sikkerhet, regulering og geologisk lagring i Aurora-reservoaret (EL001)](northern-lights-co-mottaksterminalen-i-oygarden.md) - Autoritativ teknisk, operasjonell, sikkerhetsmessig og regulatorisk kartlegging av Northern Lights CO₂-mottaksterminalen på Rong i Øygarden og permanent geologisk lagring i Aurora-reservoaret (utnyttelsestillatelse EL001) under Langskip-prosjektet.
+* [Northern Lights CO₂-mottaksterminalen i Øygarden: teknisk arkitektur, kapasitet, regelverk, sikkerhet og drift](northern-lights-co-mottaksterminalen-i-oygarden.md) - Kildestyrt teknisk, operasjonell og regulatorisk grunnlagsanalyse av Northern Lights JV DAs CO₂-mottaksterminal i Energiparken i Øygarden og tilknyttet undersjøisk lagringsinfrastruktur i Aurora-komplekset (EL001).

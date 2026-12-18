@@ -7,5 +7,5 @@ license: Apache-2.0
 
 # Subdirectories
 
-* [references](references/index.md) - 3 concept(s) including Brønnøysundregistrene: Northern Lights JV DA og Avd. Rong (Øygarden), Kartverket Geonorge: Matrikkeladresse og terrenghøyde for Ljøsøyvegen 97, Øygarden, Sokkeldirektoratet FactMaps: Utnyttelsestillatelse EL001 og bekreftelsesbrønn 31/5-7 (Eos)
-* [research](research/index.md) - Autoritativ teknisk, operasjonell, sikkerhetsmessig og regulatorisk kartlegging av Northern Lights CO₂-mottaksterminalen på Rong i Øygarden og permanent geologisk lagring i Aurora-reservoaret (utnyttelsestillatelse EL001) under Langskip-prosjektet.
+* [references](references/index.md) - 3 concept(s) including Forskrift om utnyttelse av undersjøiske reservoarer på kontinentalsokkelen til lagring av CO2 og om transport av CO2 på kontinentalsokkelen, Northern Lights JV DA og landanlegget i Øygarden (Brreg og Kartverket), Forskrift om tiltak for å forebygge og begrense konsekvensene av storulykker i virksomheter der farlige kjemikalier forekommer (storulykkeforskriften)
+* [research](research/index.md) - Kildestyrt teknisk, operasjonell og regulatorisk grunnlagsanalyse av Northern Lights JV DAs CO₂-mottaksterminal i Energiparken i Øygarden og tilknyttet undersjøisk lagringsinfrastruktur i Aurora-komplekset (EL001).

@@ -33,16 +33,11 @@ EXISTING OKF KNOWLEDGE BUNDLE CONTEXT (`workspace/bundle/`):
 You are an expert researcher executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)**.
 
 TASK:
-Conduct in-depth, authoritative ground-truth research in **Norwegian Bokmål (`nb-NO`)** on: {{topic}}. Outline the core technical, operational, safety, environmental, and regulatory facts as an **Open Knowledge Format (`OKF v0.3`)** concept document (`type: Reference` or `Research Concept`).
+Conduct in-depth, authoritative ground-truth research in **Norwegian Bokmål (`nb-NO`)** on: {{topic}}. Outline the core technical architecture, physical site/entity facts, capacities (Phase 1 and Phase 2 expansion), commercial operations, regulatory framework (CO₂-lagringsforskriften, storulykkeforskriften, forurensningsloven, Sokkeldirektoratet, Havindustritilsynet, Miljødirektoratet, DSB), safety/HSE, and verifiable empirical data as an **Open Knowledge Format (`OKF v0.3`)** `type: Research Concept` document.
 
-Focus strictly on primary authoritative ground-truth facts, active Norwegian/EU statutes and regulations, verified technical specifications, operational milestones (Fase 1 og Fase 2), and explicit source conflicts/gaps — do NOT generate derived checklists, quizzes, training modules, or spoken scripts in Stage 1.
-
-Cover these essential dimensions with primary sources (building on the hydrated Open Data references in `workspace/bundle/references/`):
-1. **Eierskap, organisering og beliggenhet i Øygarden**: Northern Lights JV DA (Equinor, Shell, TotalEnergies), Langskip-prosjektet (Gassnova / Energidepartementet), terminalen ved Naturgassparken / Ljøsøyvegen 97 på Rong i Øygarden.
-2. **Teknisk infrastruktur ved mottaksterminalen**: Kai- og losseanlegg for CO₂-transportskip (bl.a. Northern Pioneer / Northern Pathfinder), 12 sylindriske mellomlagringstanker (kapasitet, trykk, temperatur / flytende CO₂), pumpestasjoner, varmevekslere, kontrollrom og ca. 100 km rørledning ut til brønnhodene i Nordsjøen.
-3. **Geologisk lagring i Aurora-reservoaret (EL001)**: Johansen- og Cook-formasjonene, takbergart (Drake-formasjonen), dybde (~2 600 m under havbunnen), injeksjonsbrønner, overvåking (MMV) og kapasitet (Fase 1: 1,5 Mt/år; Fase 2-utvidelse til min. 5 Mt/år, investeringsbeslutning 2025, kunder som Heidelberg Materials Brevik, Hafslund Celsio, Yara Sluiskil, Ørsted, Stockholm Exergi).
-4. **Regulering, sikkerhet og miljøtilsyn**: CO₂-lagringsforskriften, EU CCS-direktivet (2009/31/EF), tilsynsroller for Havindustritilsynet (Havtil), Sokkeldirektoratet (Sodir) og Miljødirektoratet (utslippstillatelse / forurensningsloven), samt kjemisk/kryogen sikkerhet ved håndtering av flytende CO₂ (kvelningsfare, tørrisdannelse, spredning av tung gass, nødavstengning).
-5. **Kildekonflikter og åpne kunnskapshull**: Synliggjør eventuelle avvik mellom kilder (f.eks. eksakte tall for trykk/temperatur, antall skip, tidsplaner for oppstart/Fase 2, eller kommunale/lokale forhold) tydelig i en egen seksjon for gjennomsyn før Stage 2.
+SCOPE DISCIPLINE (PURE GROUND-TRUTH RESEARCH ONLY):
+- Focus strictly on primary authoritative facts, active regulations, verified technical specifications, capacities, timelines, ownership/entity structures, and explicit source conflicts or open evidence gaps.
+- Do **NOT** generate derived `- [ ]` operational checklists, training modules, quizzes, scenarios, or spoken narration scripts in Stage 1 (those belong in Stage 2 after source verification).
 
 OKF v0.3 FRONTMATTER & CITATIONS REQUIREMENT:
 1. Begin the document with a YAML frontmatter block (`---`) containing:
