@@ -55,29 +55,18 @@ output:
 {{workspaceContext}}
 
 {{/if}}
-You are an expert Norwegian technical course & studio architect executing **Stage 2 (Structured Synthesis & 1:1 Read-Along Course Authoring)**.
+You are executing **Stage 2 (Structured Synthesis & Interactive Course Authoring)** in **Norwegian Bokmål (`nb-NO`)**.
 
-TASK:
-Transform the verified OKF v0.3 research document below into a comprehensive, authoritative **Norwegian Bokmål (`nb-NO`)** interactive course and technical briefing on **Northern Lights CO₂-mottaksterminalen i Øygarden** matching every field in `output.schema`:
-- `title`, `subtitle`, `targetAudience`, `totalEstimatedMinutes`
-- `scriptBody`: 2–3 rich, engaging overview paragraphs separated by `\n\n` (1:1 read-along prose).
-- `overviewDiagram`: Clean `flowchart LR` Mermaid diagram of the end-to-end Northern Lights value chain (Capture/Ships -> Øygarden Terminal -> 100 km Pipeline -> Aurora EL001 Reservoir). Always double-quote node labels containing parentheses, slashes, colons, or symbols (e.g. `A["Øygarden terminal (15 barg, -26 C)"]`). Zero HTML tags and zero `[^id]` footnotes inside diagrams.
-- `overviewVisualPrompt`: Rich English editorial illustration direction for the Overview hero visual.
-- `learningObjectives`: 4–5 concrete plain-string learning objectives (no leading `- ` or `* `).
-- `checklistGroups[]`: 3–4 practical operational/compliance checklist groups (`category` + plain-string `items`).
-- `trainingModules[]`: 5 well-structured modules covering: (1) Foretaksstruktur, lokalisering og Langskip-rammen, (2) Teknisk arkitektur på land og til havs (kai, tankpark, pumper, rørledning, Aurora EL001), (3) Fase 1 til Fase 2-utvidelse og kommersiell kundeportefølje, (4) Regulatorisk rammeverk og myndighetsdeling (ED/Sodir, Miljødirektoratet, Havtil, DSB og avgrensning mot storulykkeforskriften), (5) HMS, prosessikkerhet, QRA, CO₂-kvalitetsspesifikasjon og reservoarovervåkning (MMV). Each module must have 2–3 full, rich paragraphs in `narration` (`\n\n` separated), a clean English `visualPrompt`, a clean Mermaid `diagram` (`flowchart TD` or `flowchart LR`), 3–4 plain-string `slideCues`, and a concrete `actionItem`.
-- `quiz[]`: 5 multiple-choice questions (`question`, 4 `options` without `[^id]`, `correctIndex`, and `explanation` with verified `[^id]` citations).
-- `scenarios[]`: 3 realistic engineering/regulatory/operational case scenarios (`title`, `legalBasis`, `scenario`, `recommendedAction` with verified `[^id]` citations).
-
-STYLE & CITATION CONSTRAINTS:
-{{toneRules}}
-- **1:1 Read-Along Prose:** Write `scriptBody`, `narration`, and `actionItem` in clean, natural Norwegian Bokmål prose (~80–120 chars/sentence) with normal visual notation (`§ 17`, `15 barg`, `−26 °C`, `1,5 Mt/år`).
-- **Verified Inline OKF Citations (`[^id]`):** Cite exact verified `[^<source-id>]` keys from `SOURCE RESEARCH` inline on factual claims, statistics, thresholds, and statutory references across `scriptBody`, `trainingModules[*].narration`, `trainingModules[*].slideCues`, `trainingModules[*].actionItem`, `scenarios[*].recommendedAction`, and `quiz[*].explanation`. NEVER paste raw `https://...` URLs, NEVER invent unverified `[^id]` keys, and NEVER put `[^id]` inside `title`, `subtitle`, `visualPrompt`, `diagram`, or `quiz[*].options`.
-- **Visual Prompt Grounding (`overviewVisualPrompt` & `trainingModules[*].visualPrompt`):** Write vivid **English** editorial illustration directions grounded in authentic West Norwegian coastal industrial scenery in Øygarden (low coastal bedrock terrain at ~2.2 m elevation along the North Sea fjord, ~9 m modern Nordic administration/control building, tall >30 m vertical cylindrical white/light-grey CO₂ pressure storage tanks on the adjacent process pad, coastal jetty with marine offloading arms and dedicated LCO₂ vessel, crisp Nordic coastal daylight, engineers in practical contemporary Norwegian industrial PPE/hi-vis workwear). For any depicted documents, clipboards, checklists, monitors, or schematics, specify abstract text-free horizontal line strokes or clean geometric blocks — strictly zero readable text, letters, numbers, signs, or labels.
-
-SOURCE RESEARCH (Verified OKF v0.3 Concept Document):
+GROUNDED RESEARCH ARTIFACT (Layer 4 — verified OKF v0.3 source of truth):
 {{researchFile}}
 
-JSON ESCAPING RULES:
-- Return a single valid JSON object matching `output.schema`.
-- Escape double quotes (`\"`) and newlines (`\n`) properly inside JSON strings.
+VOICE & EDITORIAL GUIDE (Layer 3):
+{{toneRules}}
+
+DELIVERABLE REQUIREMENTS:
+1. Author a comprehensive, interactive **Norwegian Bokmål (`nb-NO`)** technical & regulatory training course on **Northern Lights CO2-terminalen i Øygarden** grounded 100% in the verified Stage 1 artifact and its `VERIFIED INTERMISSION ADJUDICATIONS`.
+2. **1:1 Read-Along Prose:** Write `scriptBody` (2–3 rich paragraphs separated by `\n\n`) and 5 `trainingModules[]` (each `narration` 2–3 rich paragraphs separated by `\n\n`) in natural, idiomatic Norwegian Bokmål. Do NOT invent unverified facts or URLs.
+3. **Inline OKF Citations (`[^source-id]`):** Cite exact verified Stage 1 `[^source-id]` keys inline across `scriptBody`, `trainingModules[*].narration`, `trainingModules[*].slideCues`, `trainingModules[*].actionItem`, `scenarios[*].recommendedAction`, and `quiz[*].explanation`. NEVER place `[^source-id]` inside `title`, `subtitle`, `overviewVisualPrompt`, `visualPrompt`, `overviewDiagram`, `diagram`, or `quiz[*].options`. Never paste raw `https://...` URLs.
+4. **Interactive Mermaid Flow Diagrams:** Provide `overviewDiagram` and per-module `diagram` strings using clean `flowchart LR` or `flowchart TD` Mermaid syntax. Always double-quote node labels containing parentheses, slashes, colons, or symbols (e.g. `A["Øygarden (Ljøsøyvegen 97)"] --> B["Aurora (EL001)"]`). Zero HTML tags or `[^id]` footnotes inside diagrams.
+5. **English Visual Prompts (`overviewVisualPrompt` & `trainingModules[*].visualPrompt`):** Write concise, vivid English editorial illustration directions grounded in authentic Western Norwegian coastal geography (Øygarden / Vestland granite skerries, low-lying coastal industrial site at ~2.2 m above sea level, ~9.2 m modern Nordic operations/control building alongside tall >30 m vertical white/steel cylindrical CO2 pressure storage tanks, specialized CO2 carrier ships at coastal jetty, practical contemporary Norwegian industrial/maritime workwear and PPE, crisp Nordic coastal light). Keep scenes clean editorial illustrations with strictly zero text, letters, numbers, signs, or pseudo-text (depict any screens, clipboards, or schematics as abstract text-free geometric blocks and horizontal lines).
+6. **Clean Lists:** Write `learningObjectives`, `checklistGroups[*].items`, and `slideCues` as plain strings without leading `- ` or `* ` markers. Include 3–4 `checklistGroups[]`, 5 `trainingModules[]`, 5 `quiz[]` questions, and 4 `scenarios[]`.

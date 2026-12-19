@@ -2,15 +2,15 @@
   "version": 1,
   "voices": [
     {
-      "fingerprint": "5c8b924a33530109",
-      "voiceId": "voice_16kqyw2suqzf",
-      "baseVoice": "Charon",
+      "fingerprint": "6acfcad932cedcad",
+      "voiceId": "voice_x4h0sd3jqhsl",
+      "baseVoice": "Sulafat",
       "languageCode": "nb-NO",
       "model": "gemini-3.8-flash-tts",
-      "voiceDesignPrompt": "En rolig, autoritativ og velartikulert mannlig fagspesialist i 40-årene med en stødig, dyp studiobaryton som snakker norsk bokmål med standard østnorsk kringkastingsuttale og ordrett artikulasjon uten nøling.",
-      "displayName": "Charon (nb-NO Studio Lock)",
-      "createdAt": "2026-12-18T07:08:50.836Z",
-      "expireTime": "2027-12-18T07:08:37.906411632Z"
+      "voiceDesignPrompt": "En varm, tydelig og beroligende kvinnelig studioformidler i 30-årene som snakker norsk bokmål med standard østnorsk kringkastingsuttale og skarp, ordrett artikulasjon i et jevnt, naturlig tempo uten nøling.",
+      "displayName": "Sulafat (nb-NO Studio Lock)",
+      "createdAt": "2026-12-19T13:14:20.228Z",
+      "expireTime": "2027-12-19T13:14:08.680851974Z"
     }
   ]
 }

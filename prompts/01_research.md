@@ -4,7 +4,7 @@ minTier: standard
 config:
   maxOutputTokens: 65536
   thinkingConfig:
-    thinkingLevel: auto
+    thinkingLevel: MEDIUM
     includeThoughts: true
   tools:
     - googleSearch: {}
@@ -33,11 +33,9 @@ EXISTING OKF KNOWLEDGE BUNDLE CONTEXT (`workspace/bundle/`):
 You are an expert researcher executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)**.
 
 TASK:
-Conduct in-depth, authoritative ground-truth research in **Norwegian Bokmål (`nb-NO`)** on: {{topic}}. Outline the core technical architecture, physical site/entity facts, capacities (Phase 1 and Phase 2 expansion), commercial operations, regulatory framework (CO₂-lagringsforskriften, storulykkeforskriften, forurensningsloven, Sokkeldirektoratet, Havindustritilsynet, Miljødirektoratet, DSB), safety/HSE, and verifiable empirical data as an **Open Knowledge Format (`OKF v0.3`)** `type: Research Concept` document.
+Conduct in-depth research in Norwegian Bokmål (`nb-NO`) on: {{topic}}. Outline the core technical, operational, safety, and regulatory evidence as an **Open Knowledge Format (`OKF v0.3`)** concept document (`type: Regulatory Guide` or `Research Concept`).
 
-SCOPE DISCIPLINE (PURE GROUND-TRUTH RESEARCH ONLY):
-- Focus strictly on primary authoritative facts, active regulations, verified technical specifications, capacities, timelines, ownership/entity structures, and explicit source conflicts or open evidence gaps.
-- Do **NOT** generate derived `- [ ]` operational checklists, training modules, quizzes, scenarios, or spoken narration scripts in Stage 1 (those belong in Stage 2 after source verification).
+Focus strictly on primary authoritative ground-truth facts, active statutory and regulatory duties (including CO2-lagringsforskriften, utnyttelsestillatelsen, og miljø-/sikkerhetskrav), facility architecture and physical-site characteristics in Øygarden, maritime CO2 transport and intermediate storage, subsea pipeline and reservoir injection, capacity phases, operational milestones, and any documented source conflicts or open verification gaps. Defer derived checklists, training modules, quizzes, scenarios, and spoken scripts to Stage 2.
 
 OKF v0.3 FRONTMATTER & CITATIONS REQUIREMENT:
 1. Begin the document with a YAML frontmatter block (`---`) containing:

@@ -1,8 +1,8 @@
-# Northern Lights CO₂-mottaksterminalen i Øygarden: teknisk arkitektur, kapasitet, regelverk, sikkerhet og drift — Portable OKF v0.3 + ICM Routing Map (`CONTEXT.md`)
+# Northern Lights CO2-terminalen i Øygarden: Teknisk arkitektur, kapasitet, sikkerhet, regulering og driftsstatus i Langskip — Portable OKF v0.3 + ICM Routing Map (`CONTEXT.md`)
 
-> Kildestyrt teknisk, operasjonell og regulatorisk grunnlagsanalyse av Northern Lights JV DAs CO₂-mottaksterminal i Energiparken i Øygarden og tilknyttet undersjøisk lagringsinfrastruktur i Aurora-komplekset (EL001).
+> Kunnskapsgrunnlag om teknisk anleggsarkitektur, kapasitetsfaser, myndighetsregulering, sikkerhetsstyring og operativ driftsstatus for Northern Lights CO2-mottaksterminalen i Øygarden og lagringskomplekset Aurora (EL001).
 
-Portable, vendor-neutral **Open Knowledge Format (`OKF v0.3`, `okf_version: "0.3"`)** bundle (4 concepts: 1 `human-reviewed`, 3 `machine-confirmed`, 55 cited source entry/entries · License: `Apache-2.0`). Consumable by **any** AI agent, LLM, IDE, or RAG pipeline (Gemini, Claude, ChatGPT, Grok, Cursor, local Gemma/Llama, or deterministic code) with **zero runtime dependencies**.
+Portable, vendor-neutral **Open Knowledge Format (`OKF v0.3`, `okf_version: "0.3"`)** bundle (3 concepts: 1 `human-reviewed`, 2 `machine-confirmed`, 53 cited source entry/entries · License: `Apache-2.0`). Consumable by **any** AI agent, LLM, IDE, or RAG pipeline (Gemini, Claude, ChatGPT, Grok, Cursor, local Gemma/Llama, or deterministic code) with **zero runtime dependencies**.
 
 ---
 
@@ -19,10 +19,9 @@ Portable, vendor-neutral **Open Knowledge Format (`OKF v0.3`, `okf_version: "0.3
 
 | Concept | Type | Status | Trust Tier | Freshness | Sources |
 | :--- | :--- | :--- | :--- | :--- | ---: |
-| [Forskrift om utnyttelse av undersjøiske reservoarer på kontinentalsokkelen til lagring av CO2 og om transport av CO2 på kontinentalsokkelen](references/co2-lagringsforskriften.md) | `Reference` | `stable` | `machine-confirmed` (`northern-lights-open-data-sync/1.0`) | fresh (until `2027-03-18T06:46:32Z`) | 1 |
-| [Northern Lights JV DA og landanlegget i Øygarden (Brreg og Kartverket)](references/northern-lights-jv-da-oygarden.md) | `Reference` | `stable` | `machine-confirmed` (`northern-lights-open-data-sync/1.0`) | fresh (until `2027-01-17T06:46:41Z`) | 6 |
-| [Forskrift om tiltak for å forebygge og begrense konsekvensene av storulykker i virksomheter der farlige kjemikalier forekommer (storulykkeforskriften)](references/storulykkeforskriften.md) | `Reference` | `stable` | `machine-confirmed` (`northern-lights-open-data-sync/1.0`) | fresh (until `2027-03-18T06:46:32Z`) | 1 |
-| [Northern Lights CO₂-mottaksterminalen i Øygarden: teknisk arkitektur, kapasitet, regelverk, sikkerhet og drift](research/northern-lights-co-mottaksterminalen-i-oygarden.md) | `Research Concept` | `stable` | `human-reviewed` (`human:Cato-Paus-Skrede`) | fresh (until `2027-01-17T06:57:22Z`) | 47 |
+| [Forskrift om utnyttelse av undersjøiske reservoarer på kontinentalsokkelen til lagring av CO2 og om transport av CO2 på kontinentalsokkelen](references/co2-lagringsforskriften.md) | `Reference` | `stable` | `machine-confirmed` (`northern-lights-open-data-sync/1.0`) | fresh (until `2027-03-19T12:51:08Z`) | 1 |
+| [Northern Lights JV DA og CO2-terminalen i Øygarden — Foretaks- og stedsdata](references/northern-lights-entity-site.md) | `Reference` | `stable` | `machine-confirmed` (`northern-lights-open-data-sync/1.0`) | fresh (until `2027-03-19T12:51:08Z`) | 7 |
+| [Northern Lights CO2-terminalen i Øygarden: Teknisk arkitektur, kapasitet, sikkerhet, regulering og driftsstatus i Langskip](research/northern-lights-co2-terminalen-i-oygarden.md) | `Research Concept` | `stable` | `human-reviewed` (`human:Cato-Paus-Skrede`) | fresh (until `2027-01-18T13:03:08Z`) | 45 |
 
 ---
 

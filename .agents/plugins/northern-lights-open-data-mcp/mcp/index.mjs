@@ -1,19 +1,19 @@
 #!/usr/bin/env node
-import fs from 'node:fs/promises';
+import fs from 'node:fs';
 import path from 'node:path';
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
+import { execFileSync } from 'node:child_process';
 
-const execFileAsync = promisify(execFile);
 const REPO_ROOT = path.resolve(import.meta.dirname, '../../../..');
+const REFS_DIR = path.join(REPO_ROOT, 'workspace', 'bundle', 'references');
 const CACHE_DIR = path.join(REPO_ROOT, '.cache', 'open-data');
-const REF_DIR = path.join(REPO_ROOT, 'workspace', 'bundle', 'references');
+const NOW_ISO = new Date().toISOString();
+const STALE_ISO = new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString();
 
-const SERVER_INFO = { name: 'northern-lights-open-data-mcp', version: '1.0.0' };
+const SERVER_INFO = { name: 'northern-lights-open-data', version: '1.0.0' };
 const TOOLS = [
   {
-    name: 'sync_all_references',
-    description: 'Sync Lovdata (CO2-lagringsforskriften, Storulykkeforskriften) and Brreg + Kartverket Geonorge (Northern Lights JV DA & Øygarden site) into workspace/bundle/references/*.md.',
+    name: 'sync_all',
+    description: 'Sync Lovdata CO2-lagringsforskriften and Brreg/Kartverket entity & physical-site references into workspace/bundle/references/.',
     inputSchema: { type: 'object', properties: {} },
   },
 ];
@@ -24,7 +24,6 @@ async function fetchJson(url) {
   return {
     data: await res.json(),
     lastModified: res.headers.get('last-modified') || undefined,
-    url,
   };
 }
 
@@ -34,32 +33,16 @@ async function fetchText(url) {
   return {
     text: await res.text(),
     lastModified: res.headers.get('last-modified') || undefined,
-    url,
   };
 }
 
-function htmlToCleanMarkdown(html, maxChars = 6000) {
-  // Convert HTML tables to Markdown pipe rows first
-  let s = html.replace(/<table[\s\S]*?<\/table>/gi, (tbl) => {
-    const rows = [...tbl.matchAll(/<tr[\s\S]*?<\/tr>/gi)].map((m) => {
-      const cells = [...m[0].matchAll(/<(?:th|td)[^>]*>([\s\S]*?)<\/(?:th|td)>/gi)].map((c) =>
-        c[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
-      );
-      return cells.length ? `| ${cells.join(' | ')} |` : '';
-    }).filter(Boolean);
-    if (rows.length > 1) {
-      const colCount = (rows[0].match(/\|/g) || []).length - 1;
-      rows.splice(1, 0, `| ${Array(Math.max(1, colCount)).fill('---').join(' | ')} |`);
-    }
-    return `\n${rows.join('\n')}\n`;
-  });
-
-  // Preserve headings and paragraphs
-  s = s
-    .replace(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/gi, (_, lvl, txt) => `\n\n${'#'.repeat(Math.min(4, Number(lvl) + 1))} ${txt.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}\n`)
-    .replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_, txt) => `\n- ${txt.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}`)
-    .replace(/<\/(?:p|div|section|article|tr)>/gi, '\n')
+function stripTags(html) {
+  return html
+    .replace(/<tr[^>]*>/gi, '\n| ')
+    .replace(/<\/t[hd]>\s*<t[hd][^>]*>/gi, ' | ')
+    .replace(/<\/tr>/gi, ' |')
     .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|h[1-6]|li|section|article)>/gi, '\n\n')
     .replace(/<[^>]+>/g, '')
     .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&')
@@ -67,386 +50,287 @@ function htmlToCleanMarkdown(html, maxChars = 6000) {
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
     .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
-    .replace(/[ \t]+\n/g, '\n')
+    .replace(/[ \t]+/g, ' ')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
-
-  // Truncate at complete paragraph boundary
-  if (s.length <= maxChars) return s;
-  const paragraphs = s.split('\n\n');
-  let out = '';
-  for (const p of paragraphs) {
-    const candidate = out ? `${out}\n\n${p}` : p;
-    if (candidate.length > maxChars) break;
-    out = candidate;
-  }
-  // Drop trailing unpunctuated heading
-  const lines = out.split('\n');
-  while (lines.length > 1 && /^#{1,6}\s+/.test(lines[lines.length - 1].trim())) {
-    lines.pop();
-  }
-  return lines.join('\n').trim();
 }
 
-async function ensureLovdataArchive(filename) {
-  await fs.mkdir(CACHE_DIR, { recursive: true });
-  const archivePath = path.join(CACHE_DIR, filename);
-  const extractDir = path.join(CACHE_DIR, filename.replace(/\.tar\.bz2$/, ''));
-  const url = `https://api.lovdata.no/v1/publicData/get/${filename}`;
-  let exists = false;
-  try {
-    const st = await fs.stat(archivePath);
-    exists = st.size > 10000;
-  } catch {}
-  if (!exists) {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`HTTP ${res.status} downloading ${url}`);
-    const buf = Buffer.from(await res.arrayBuffer());
-    await fs.writeFile(archivePath, buf);
-  }
-  let hasExtracted = false;
-  try {
-    const entries = await fs.readdir(extractDir);
-    hasExtracted = entries.length > 10;
-  } catch {}
-  if (!hasExtracted) {
-    await fs.mkdir(extractDir, { recursive: true });
-    await execFileAsync('tar', ['-xf', archivePath, '-C', extractDir]);
-  }
-  return { url, extractDir };
-}
-
-async function findLovdataRecordByTitle(extractDir, titleRegex) {
-  const entries = await fs.readdir(extractDir, { recursive: true });
-  for (const rel of entries) {
-    const relStr = String(rel).replace(/\\/g, '/');
-    if (!relStr.endsWith('.xml')) continue;
-    const full = path.join(extractDir, relStr);
-    const content = await fs.readFile(full, 'utf8');
-    const titleMatch = content.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || content.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
-    const title = titleMatch ? titleMatch[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : '';
-    if (title && titleRegex.test(title)) {
-      return { entryName: relStr, title, content };
-    }
-  }
-  throw new Error(`No Lovdata XML record matched ${titleRegex} in ${extractDir}`);
-}
-
-function extractLovdataSections(xml, sectionNumbers, maxChars = 6000) {
-  // Match <article class="legalArticle" ...> blocks
-  const articles = [...xml.matchAll(/<article[^>]*class="[^"]*legalArticle[^"]*"[^>]*>[\s\S]*?<\/article>/gi)].map((m) => m[0]);
-  if (articles.length === 0) {
-    throw new Error('Zero <article class="legalArticle"> elements found in Lovdata XML');
-  }
-  const picked = [];
-  for (const art of articles) {
-    const hdr = art.match(/<h[2-6][^>]*>([\s\S]*?)<\/h[2-6]>/i);
-    const hdrText = hdr ? hdr[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : '';
-    const matched = sectionNumbers.some((sec) => {
-      const re = new RegExp(`§\\s*${sec.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![-\\d])`, 'i');
-      return re.test(hdrText);
-    });
-    if (matched) picked.push(art);
-  }
-  if (picked.length === 0) {
-    throw new Error(`Zero Lovdata sections matched [${sectionNumbers.join(', ')}]`);
-  }
-  let out = '';
-  for (const art of picked) {
-    const md = htmlToCleanMarkdown(art, maxChars);
-    const candidate = out ? `${out}\n\n${md}` : md;
-    if (candidate.length > maxChars && out) break;
-    out = candidate;
-  }
-  return out;
-}
-
-async function syncLovdataReferences() {
-  const now = new Date().toISOString();
-  const staleAfter = new Date(Date.now() + 90 * 24 * 3600 * 1000).toISOString();
-  const { url: archiveUrl, extractDir } = await ensureLovdataArchive('gjeldende-sentrale-forskrifter.tar.bz2');
-
-  // 1. CO2-lagringsforskriften
-  const co2Rec = await findLovdataRecordByTitle(
-    extractDir,
-    /utnyttelse av undersjøiske reservoarer på kontinentalsokkelen til lagring av CO2/i
-  );
-  const co2Body = extractLovdataSections(
-    co2Rec.content,
-    ['1-1', '1-2', '1-3', '1-5', '1-6', '4-1', '4-4', '5-1', '5-4', '5-5', '8-1', '9-1'],
-    6200
-  );
-  const co2Md = `---
-type: Reference
-title: "${co2Rec.title.replace(/"/g, '\\"')}"
-description: "Konsolidert norsk forskrift om utnyttelse av undersjøiske reservoarer på kontinentalsokkelen til lagring av CO2 og om transport av CO2 på kontinentalsokkelen (utvalgte kjerneparagrafer fra Lovdata Åpne Data)."
-tags:
-  - co2-lagringsforskriften
-  - lovdata
-  - ccs
-  - norsk-regelverk
-status: stable
-x-okstudio-license: "NLOD 2.0"
-generated:
-  by: northern-lights-open-data-sync/1.0
-  at: "${now}"
-verified:
-  - by: northern-lights-open-data-sync/1.0
-    at: "${now}"
-stale_after: "${staleAfter}"
-sources:
-  - id: lovdata-co2-lagringsforskriften
-    resource: "${archiveUrl}#${co2Rec.entryName}"
-    title: "${co2Rec.title.replace(/"/g, '\\"')} (Lovdata Åpne Data, NLOD 2.0)"
-    mime_type: application/xml
-    retrieved_at: "${now}"
----
-
-# ${co2Rec.title}
-
-Kilde: Lovdata Åpne Data (\`${co2Rec.entryName}\`, NLOD 2.0) [^lovdata-co2-lagringsforskriften].
-
-${co2Body}
-
-[^lovdata-co2-lagringsforskriften]: ${co2Rec.title} (Lovdata Åpne Data, NLOD 2.0)
-`;
-  await fs.writeFile(path.join(REF_DIR, 'co2-lagringsforskriften.md'), co2Md, 'utf8');
-
-  // 2. Storulykkeforskriften
-  const storRec = await findLovdataRecordByTitle(
-    extractDir,
-    /forebygge og begrense konsekvensene av storulykker i virksomheter der farlige kjemikalier forekommer/i
-  );
-  const storBody = extractLovdataSections(
-    storRec.content,
-    ['1', '2', '3', '5', '7', '10'],
-    5500
-  );
-  const storMd = `---
-type: Reference
-title: "${storRec.title.replace(/"/g, '\\"')}"
-description: "Konsolidert norsk storulykkeforskrift (utvalgte kjerneparagrafer om virkeområde, meldeplikt, sikkerhetsrapport og beredskap fra Lovdata Åpne Data)."
-tags:
-  - storulykkeforskriften
-  - lovdata
-  - sikkerhet
-  - dsb
-status: stable
-x-okstudio-license: "NLOD 2.0"
-generated:
-  by: northern-lights-open-data-sync/1.0
-  at: "${now}"
-verified:
-  - by: northern-lights-open-data-sync/1.0
-    at: "${now}"
-stale_after: "${staleAfter}"
-sources:
-  - id: lovdata-storulykkeforskriften
-    resource: "${archiveUrl}#${storRec.entryName}"
-    title: "${storRec.title.replace(/"/g, '\\"')} (Lovdata Åpne Data, NLOD 2.0)"
-    mime_type: application/xml
-    retrieved_at: "${now}"
----
-
-# ${storRec.title}
-
-Kilde: Lovdata Åpne Data (\`${storRec.entryName}\`, NLOD 2.0) [^lovdata-storulykkeforskriften].
-
-${storBody}
-
-[^lovdata-storulykkeforskriften]: ${storRec.title} (Lovdata Åpne Data, NLOD 2.0)
-`;
-  await fs.writeFile(path.join(REF_DIR, 'storulykkeforskriften.md'), storMd, 'utf8');
-  return [co2Rec.entryName, storRec.entryName];
-}
-
-async function syncEntityAndSiteReference() {
-  const now = new Date().toISOString();
-  const staleAfter = new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString();
-
-  // 1. Brreg Enhetsregisteret: Parent + Sub-unit (Avd Rong)
+async function syncEntityAndSite() {
   const parentUrl = 'https://data.brreg.no/enhetsregisteret/api/enheter/926655779';
-  const subUrl = 'https://data.brreg.no/enhetsregisteret/api/underenheter/935493161';
-  const [parentRes, subRes] = await Promise.all([fetchJson(parentUrl), fetchJson(subUrl)]);
-  const parent = parentRes.data;
-  const sub = subRes.data;
+  const subRongUrl = 'https://data.brreg.no/enhetsregisteret/api/underenheter/935493161';
+  const subStavangerUrl = 'https://data.brreg.no/enhetsregisteret/api/underenheter/926692283';
+  const addrUrl = 'https://ws.geonorge.no/adresser/v1/sok?sok=Lj%C3%B8s%C3%B8yvegen%2097&kommunenummer=4626&treffPerSide=5';
 
-  // 2. Geonorge Adresse API
-  const addrUrl = 'https://ws.geonorge.no/adresser/v1/sok?adressenavn=Lj%C3%B8s%C3%B8yvegen&nummer=97&kommunenummer=4626';
-  const addrRes = await fetchJson(addrUrl);
-  const addr = addrRes.data?.adresser?.[0];
-  if (!addr) throw new Error('No Geonorge address returned for Ljøsøyvegen 97, Øygarden');
-  const addrLat = addr.representasjonspunkt.lat;
-  const addrLon = addr.representasjonspunkt.lon;
+  const [parent, subRong, subStavanger, addr] = await Promise.all([
+    fetchJson(parentUrl),
+    fetchJson(subRongUrl),
+    fetchJson(subStavangerUrl),
+    fetchJson(addrUrl),
+  ]);
 
-  // 3. Matrikkelen Bygningspunkt WFS around Ljøsøyvegen 97
-  const padLon = 0.004;
-  const padLat = 0.0025;
-  const wfsUrl = `https://wfs.geonorge.no/skwms1/wfs.matrikkelen-bygningspunkt?service=WFS&version=2.0.0&request=GetFeature&typeNames=app:Bygning&bbox=${(addrLon - padLon).toFixed(5)},${(addrLat - padLat).toFixed(5)},${(addrLon + padLon).toFixed(5)},${(addrLat + padLat).toFixed(5)},CRS:84&count=25`;
-  const wfsRes = await fetchText(wfsUrl);
-  const members = [...wfsRes.text.matchAll(/<wfs:member>([\s\S]*?)<\/wfs:member>/gi)].map((m) => m[1]);
-  const buildings = members.map((xml) => {
-    const get = (tag) => {
-      const m = xml.match(new RegExp(`<app:${tag}>([^<]+)</app:${tag}>`, 'i'));
-      return m ? m[1].trim() : null;
-    };
-    const posM = xml.match(/<gml:pos>([^<]+)<\/gml:pos>/i);
-    const [lat, lon] = posM ? posM[1].trim().split(/\s+/).map(Number) : [null, null];
+  const p = parent.data;
+  const r = subRong.data;
+  const s = subStavanger.data;
+  const a = addr.data.adresser?.[0];
+  if (!a?.representasjonspunkt) throw new Error('Kartverket address not found for Ljøsøyvegen 97');
+
+  const lat = a.representasjonspunkt.lat;
+  const lon = a.representasjonspunkt.lon;
+
+  // WFS building sweep around parcel
+  const bbox = `${(lon - 0.003).toFixed(4)},${(lat - 0.002).toFixed(4)},${(lon + 0.004).toFixed(4)},${(lat + 0.002).toFixed(4)},CRS:84`;
+  const wfsUrl = `https://wfs.geonorge.no/skwms1/wfs.matrikkelen-bygningspunkt?service=WFS&version=2.0.0&request=GetFeature&typeNames=app:Bygning&bbox=${bbox}&count=25`;
+  const wfs = await fetchText(wfsUrl);
+
+  const members = [...wfs.text.matchAll(/<wfs:member>([\s\S]*?)<\/wfs:member>/g)].map((m) => {
+    const block = m[1];
+    const get = (tag) => block.match(new RegExp(`<app:${tag}>([^<]+)</app:${tag}>`))?.[1] || null;
+    const pos = block.match(/<gml:pos>([^<]+)<\/gml:pos>/)?.[1]?.trim().split(/\s+/).map(Number) || null;
     return {
       bygningsnummer: get('bygningsnummer'),
       bygningstype: get('bygningstype'),
       bygningsstatus: get('bygningsstatus'),
       naringsgruppe: get('naringsgruppe'),
       harKulturminne: get('harKulturminne'),
-      lat,
-      lon,
-      dist: lat != null && lon != null ? Math.hypot(lat - addrLat, (lon - addrLon) * Math.cos(addrLat * Math.PI / 180)) : 999,
+      lat: pos ? pos[0] : null,
+      lon: pos ? pos[1] : null,
     };
-  }).filter((b) => b.bygningsnummer && b.lat != null).sort((a, b) => a.dist - b.dist);
+  }).filter((b) => b.bygningsnummer && b.lat && b.lon);
 
-  // Pick closest building point with distinct DOM > DTM, falling back to closest building
-  let sampleLat = buildings[0]?.lat ?? addrLat;
-  let sampleLon = buildings[0]?.lon ?? addrLon;
-  let dtmUrl = `https://ws.geonorge.no/hoydedata/v1/datakilder/dtm1/punkt?koordsys=4258&nord=${sampleLat}&ost=${sampleLon}`;
-  let domUrl = `https://ws.geonorge.no/hoydedata/v1/datakilder/dom1/punkt?koordsys=4258&nord=${sampleLat}&ost=${sampleLon}`;
-  let [dtmRes, domRes] = await Promise.all([fetchJson(dtmUrl), fetchJson(domUrl)]);
-  let dtmPt = dtmRes.data?.punkter?.[0];
-  let domPt = domRes.data?.punkter?.[0];
+  if (members.length === 0) throw new Error('WFS returned 0 building features near Ljøsøyvegen 97');
 
-  // If DOM == DTM on closest point, test up to 5 closest buildings for a roof height > 1m
-  if (dtmPt && domPt && Math.abs((domPt.z ?? 0) - (dtmPt.z ?? 0)) < 0.5) {
-    for (const b of buildings.slice(1, 6)) {
-      const tDtmUrl = `https://ws.geonorge.no/hoydedata/v1/datakilder/dtm1/punkt?koordsys=4258&nord=${b.lat}&ost=${b.lon}`;
-      const tDomUrl = `https://ws.geonorge.no/hoydedata/v1/datakilder/dom1/punkt?koordsys=4258&nord=${b.lat}&ost=${b.lon}`;
-      const [r1, r2] = await Promise.all([fetchJson(tDtmUrl), fetchJson(tDomUrl)]);
-      const p1 = r1.data?.punkter?.[0];
-      const p2 = r2.data?.punkter?.[0];
-      if (p1?.z != null && p2?.z != null && (p2.z - p1.z) >= 1.0) {
-        sampleLat = b.lat;
-        sampleLon = b.lon;
-        dtmUrl = tDtmUrl;
-        domUrl = tDomUrl;
-        dtmPt = p1;
-        domPt = p2;
-        break;
-      }
-    }
+  // Pick nearest building to address point for DTM + DOM elevation
+  members.sort((x, y) => {
+    const dx = Math.hypot(x.lat - lat, x.lon - lon);
+    const dy = Math.hypot(y.lat - lat, y.lon - lon);
+    return dx - dy;
+  });
+  const targetBldg = members[0];
+
+  const dtmUrl = `https://ws.geonorge.no/hoydedata/v1/datakilder/dtm1/punkt?koordsys=4258&nord=${targetBldg.lat}&ost=${targetBldg.lon}`;
+  const domUrl = `https://ws.geonorge.no/hoydedata/v1/datakilder/dom1/punkt?koordsys=4258&nord=${targetBldg.lat}&ost=${targetBldg.lon}`;
+  const [dtm, dom] = await Promise.all([fetchJson(dtmUrl), fetchJson(domUrl)]);
+
+  const dtmPt = dtm.data.punkter?.[0];
+  const domPt = dom.data.punkter?.[0];
+  if (!dtmPt || !domPt) throw new Error('Kartverket DTM/DOM elevation returned empty punkter');
+  if (dtmPt.z === domPt.z) {
+    throw new Error(`DTM (${dtmPt.z}) and DOM (${domPt.z}) did not differ`);
   }
-
-  if (!dtmPt || !domPt || dtmPt.z == null || domPt.z == null || dtmPt.z === domPt.z) {
-    throw new Error(`DTM1 (${dtmPt?.z}) and DOM1 (${domPt?.z}) elevation responses did not return distinct elevations`);
-  }
-  const roofHeightM = (domPt.z - dtmPt.z).toFixed(2);
+  const roofHeight = (domPt.z - dtmPt.z).toFixed(2);
 
   const md = `---
 type: Reference
-title: "Northern Lights JV DA og landanlegget i Øygarden (Brreg og Kartverket)"
-description: "Offisielle enhetsdata fra Brønnøysundregistrene for Northern Lights JV DA (org.nr. 926655779) og underenheten på Rong (org.nr. 935493161), samt matrikkel-, bygnings- og høydedata (DTM1/DOM1) fra Kartverket for Ljøsøyvegen 97, Øygarden."
-tags:
-  - northern-lights-jv-da
-  - brreg
-  - kartverket
-  - oygarden
-  - matrikkel
+title: "Northern Lights JV DA og CO2-terminalen i Øygarden — Foretaks- og stedsdata"
+description: "Offisielle foretaks-, underenhets-, matrikkel-, bygnings- og høydedata for Northern Lights JV DA og mottaksterminalen ved Ljøsøyvegen 97 i Øygarden."
+tags: [northern-lights, oygarden, brreg, kartverket, matrikkel, ccs]
 status: stable
-x-okstudio-license: "NLOD 2.0 / CC BY 4.0 (Kartverket)"
+x-okstudio-license: "NLOD 2.0 (Brønnøysundregistrene & Kartverket)"
 generated:
   by: northern-lights-open-data-sync/1.0
-  at: "${now}"
+  at: "${NOW_ISO}"
 verified:
   - by: northern-lights-open-data-sync/1.0
-    at: "${now}"
-stale_after: "${staleAfter}"
+    at: "${NOW_ISO}"
+stale_after: "${STALE_ISO}"
 sources:
-  - id: brreg-northern-lights-jv-da
+  - id: brreg-northern-lights-jv
     resource: "${parentUrl}"
-    title: "Brønnøysundregistrene Enhetsregisteret: NORTHERN LIGHTS JV DA (926655779)"
+    title: "Brønnøysundregistrene — Enhetsregisteret: NORTHERN LIGHTS JV DA (926 655 779)"
     mime_type: application/json
-    retrieved_at: "${now}"
-  - id: brreg-northern-lights-avd-rong
-    resource: "${subUrl}"
-    title: "Brønnøysundregistrene Enhetsregisteret: NORTHERN LIGHTS JV DA AVD RONG (935493161)"
+    retrieved_at: "${NOW_ISO}"
+  - id: brreg-northern-lights-rong
+    resource: "${subRongUrl}"
+    title: "Brønnøysundregistrene — Underenhet: NORTHERN LIGHTS JV DA AVD RONG (935 493 161)"
     mime_type: application/json
-    retrieved_at: "${now}"
-  - id: kartverket-adresse-ljosoyvegen-97
+    retrieved_at: "${NOW_ISO}"
+  - id: brreg-northern-lights-stavanger
+    resource: "${subStavangerUrl}"
+    title: "Brønnøysundregistrene — Underenhet: NORTHERN LIGHTS JV DA AVD STAVANGER (926 692 283)"
+    mime_type: application/json
+    retrieved_at: "${NOW_ISO}"
+  - id: kartverket-adresse-oygarden
     resource: "${addrUrl}"
-    title: "Kartverket Geonorge Adresse-API: Ljøsøyvegen 97, 5337 Rong (Øygarden 4626)"
+    title: "Kartverket Adressesøk — Ljøsøyvegen 97, 5337 Rong, Øygarden"
     mime_type: application/json
-    retrieved_at: "${now}"
-  - id: kartverket-wfs-bygningspunkt
+    retrieved_at: "${NOW_ISO}"
+  - id: kartverket-wfs-bygning-oygarden
     resource: "${wfsUrl}"
-    title: "Kartverket Matrikkelen Bygningspunkt WFS 2.0 (Ljøsøyvegen 97 / Naturgassparken)"
+    title: "Kartverket Matrikkelen Bygningspunkt WFS — Industriområde Ljøsøyvegen 97"
     mime_type: application/xml
-    retrieved_at: "${now}"
-  - id: kartverket-hoydedata-dtm1
+    retrieved_at: "${NOW_ISO}"
+  - id: kartverket-dtm1-oygarden
     resource: "${dtmUrl}"
-    title: "Kartverket Høydedata DTM1 (Digital terrengmodell 1 m)"
+    title: "Kartverket Høydedata DTM1 — Terrenghøyde ved bygningspunkt ${targetBldg.bygningsnummer}"
     mime_type: application/json
-    retrieved_at: "${now}"
-  - id: kartverket-hoydedata-dom1
+    retrieved_at: "${NOW_ISO}"
+  - id: kartverket-dom1-oygarden
     resource: "${domUrl}"
-    title: "Kartverket Høydedata DOM1 (Digital overflatemodell 1 m)"
+    title: "Kartverket Høydedata DOM1 — Overflatehøyde ved bygningspunkt ${targetBldg.bygningsnummer}"
     mime_type: application/json
-    retrieved_at: "${now}"
+    retrieved_at: "${NOW_ISO}"
 ---
 
-# Northern Lights JV DA og landanlegget i Øygarden
+# Northern Lights JV DA — Foretaks- og stedsdata (Øygarden)
 
-## 1. Foretaks- og underenhetsdata (Brønnøysundregistrene)
+## Foretaksstruktur (Brønnøysundregistrene)
+- **Hovedenhet:** ${p.navn} (org.nr. **${p.organisasjonsnummer}**, organisasjonsform: ${p.organisasjonsform?.beskrivelse} / ${p.organisasjonsform?.kode})[^brreg-northern-lights-jv].
+- **Stiftelsesdato:** ${p.stiftelsesdato}, registrert i Enhetsregisteret og Foretaksregisteret ${p.registreringsdatoEnhetsregisteret}[^brreg-northern-lights-jv].
+- **Forretningsadresse:** ${p.forretningsadresse?.adresse?.join(', ')}, ${p.forretningsadresse?.postnummer} ${p.forretningsadresse?.poststed} (${p.forretningsadresse?.kommune}, kommunenr. ${p.forretningsadresse?.kommunenummer})[^brreg-northern-lights-jv].
+- **Næringskode:** ${p.naeringskode1?.kode} — ${p.naeringskode1?.beskrivelse}[^brreg-northern-lights-jv].
+- **Registrerte ansatte (hovedenhet / avd. Stavanger):** ${p.antallAnsatte ?? 'ikke oppgitt'} ansatte (registrert ${p.registreringsdatoAntallAnsatteEnhetsregisteret ?? 'ukjent'})[^brreg-northern-lights-jv][^brreg-northern-lights-stavanger].
+- **Vedtektsfestet formål:** ${(p.vedtektsfestetFormaal || []).join(' ')}[^brreg-northern-lights-jv].
+- **Driftsavdeling i Øygarden (underenhet):** **${r.navn}** (org.nr. **${r.organisasjonsnummer}**), oppstartsdato **${r.oppstartsdato}**, beliggenhetsadresse **${r.beliggenhetsadresse?.adresse?.join(', ')}, ${r.beliggenhetsadresse?.postnummer} ${r.beliggenhetsadresse?.poststed}** (${r.beliggenhetsadresse?.kommune}, kommunenr. ${r.beliggenhetsadresse?.kommunenummer})[^brreg-northern-lights-rong].
+- **Avdeling i Stavanger (underenhet):** **${s.navn}** (org.nr. **${s.organisasjonsnummer}**), oppstartsdato **${s.oppstartsdato}**, beliggenhetsadresse ${s.beliggenhetsadresse?.adresse?.join(', ')}, ${s.beliggenhetsadresse?.postnummer} ${s.beliggenhetsadresse?.poststed}[^brreg-northern-lights-stavanger].
 
-- **Hovedenhet:** ${parent.navn} (org.nr. \`${parent.organisasjonsnummer}\`), organisasjonsform \`${parent.organisasjonsform?.kode}\` (${parent.organisasjonsform?.beskrivelse}) [^brreg-northern-lights-jv-da].
-- **Stiftelsesdato:** ${parent.stiftelsesdato}, registrert i Enhetsregisteret ${parent.registreringsdatoEnhetsregisteret} [^brreg-northern-lights-jv-da].
-- **Næringskode:** \`${parent.naeringskode1?.kode}\` — ${parent.naeringskode1?.beskrivelse} [^brreg-northern-lights-jv-da].
-- **Antall ansatte (hovedenhet):** ${parent.antallAnsatte ?? 'Ikke oppgitt'} [^brreg-northern-lights-jv-da].
-- **Forretningsadresse:** ${(parent.forretningsadresse?.adresse || []).join(', ')}, ${parent.forretningsadresse?.postnummer} ${parent.forretningsadresse?.poststed} (${parent.forretningsadresse?.kommune}, kommunenr. ${parent.forretningsadresse?.kommunenummer}) [^brreg-northern-lights-jv-da].
-- **Vedtektsfestet formål:** ${(parent.vedtektsfestetFormaal || []).join(' ')} [^brreg-northern-lights-jv-da].
-- **Underenhet på landanlegget (Øygarden):** ${sub.navn} (org.nr. \`${sub.organisasjonsnummer}\`, oppstartsdato ${sub.oppstartsdato}), beliggenhetsadresse **${(sub.beliggenhetsadresse?.adresse || []).join(', ')}, ${sub.beliggenhetsadresse?.postnummer} ${sub.beliggenhetsadresse?.poststed}** (${sub.beliggenhetsadresse?.kommune}, kommunenr. ${sub.beliggenhetsadresse?.kommunenummer}) [^brreg-northern-lights-avd-rong].
+## Fysisk lokalisering, matrikkel og terrengdata (Kartverket)
+- **Vegadresse og matrikkel:** **${a.adressetekst}**, ${a.postnummer} ${a.poststed}, ${a.kommunenavn} (kommunenr. ${a.kommunenummer}), **gårdsnummer ${a.gardsnummer} / bruksnummer ${a.bruksnummer}**[^kartverket-adresse-oygarden].
+- **Koordinater (EPSG:4258):** ${lat.toFixed(6)}° N, ${lon.toFixed(6)}° Ø[^kartverket-adresse-oygarden].
+- **Registrerte bygninger i nærområdet (Matrikkelen WFS):** ${members.length} bygningspunkter innenfor søkeutsnittet; nærmeste registrerte bygning har bygningsnummer **${targetBldg.bygningsnummer}** (bygningstype **${targetBldg.bygningstype}**, status **${targetBldg.bygningsstatus}**, næringsgruppe **${targetBldg.naringsgruppe ?? 'ikke oppgitt'}**, kulturminne: ${targetBldg.harKulturminne}, koordinater ${targetBldg.lat.toFixed(6)}° N, ${targetBldg.lon.toFixed(6)}° Ø)[^kartverket-wfs-bygning-oygarden].
+- **Høyde- og terrengdata (Kartverket LiDAR 1 m):** Ved bygningspunkt ${targetBldg.bygningsnummer} er terrenghøyden (**DTM1**) **${dtmPt.z.toFixed(2)} moh.** (terrengtype: ${dtmPt.terreng ?? 'land'})[^kartverket-dtm1-oygarden] og overflatehøyden (**DOM1**) **${domPt.z.toFixed(2)} moh.**[^kartverket-dom1-oygarden], som gir en estimert bygnings-/konstruksjonshøyde (**DOM1 − DTM1**) på omtrent **${roofHeight} m** over terreng[^kartverket-dtm1-oygarden][^kartverket-dom1-oygarden].
 
-## 2. Fysisk lokalisering, matrikkel, bygninger og terreng (Kartverket)
-
-- **Offisiell vegadresse:** ${addr.adressetekst}, ${addr.postnummer} ${addr.poststed} (${addr.kommunenavn}, kommunenr. ${addr.kommunenummer}) [^kartverket-adresse-ljosoyvegen-97].
-- **Matrikkelidentifikasjon:** Gnr. ${addr.gardsnummer}, Bnr. ${addr.bruksnummer} (adresse-ID \`${addr.adresseid}\`) [^kartverket-adresse-ljosoyvegen-97].
-- **Representasjonspunkt (EPSG:4258):** Breddegrad \`${addrLat.toFixed(6)}° N\`, lengdegrad \`${addrLon.toFixed(6)}° Ø\` [^kartverket-adresse-ljosoyvegen-97].
-- **Registrerte bygningspunkter i nærområdet (Matrikkelen WFS):** ${buildings.length} registrerte bygninger i søkevinduet rundt Ljøsøyvegen 97 (nærmeste bygningsnr. \`${buildings[0]?.bygningsnummer ?? 'ukjent'}\`, bygningstype \`${buildings[0]?.bygningstype ?? 'ukjent'}\`, næringsgruppe \`${buildings[0]?.naringsgruppe ?? 'ukjent'}\`, kulturminne: ${buildings[0]?.harKulturminne ?? 'false'}) [^kartverket-wfs-bygningspunkt].
-- **Høyde- og bygningsmassedata (LiDAR 1 m ved \`${sampleLat.toFixed(6)}° N, ${sampleLon.toFixed(6)}° Ø\`):**
-  - Terrenghøyde (**DTM1**): **${dtmPt.z.toFixed(2)} moh.** (datakilde \`${dtmPt.datakilde || 'dtm1'}\`) [^kartverket-hoydedata-dtm1].
-  - Overflatehøyde (**DOM1**): **${domPt.z.toFixed(2)} moh.** (datakilde \`${domPt.datakilde || 'dom1'}\`) [^kartverket-hoydedata-dom1].
-  - Beregnet bygnings-/konstruksjonshøyde (**DOM1 − DTM1**): **${roofHeightM} m** over terreng [^kartverket-hoydedata-dtm1] [^kartverket-hoydedata-dom1].
-
-[^brreg-northern-lights-jv-da]: Brønnøysundregistrene Enhetsregisteret: NORTHERN LIGHTS JV DA (926655779)
-[^brreg-northern-lights-avd-rong]: Brønnøysundregistrene Enhetsregisteret: NORTHERN LIGHTS JV DA AVD RONG (935493161)
-[^kartverket-adresse-ljosoyvegen-97]: Kartverket Geonorge Adresse-API: Ljøsøyvegen 97, 5337 Rong (Øygarden 4626)
-[^kartverket-wfs-bygningspunkt]: Kartverket Matrikkelen Bygningspunkt WFS 2.0 (Ljøsøyvegen 97 / Naturgassparken)
-[^kartverket-hoydedata-dtm1]: Kartverket Høydedata DTM1 (Digital terrengmodell 1 m)
-[^kartverket-hoydedata-dom1]: Kartverket Høydedata DOM1 (Digital overflatemodell 1 m)
+[^brreg-northern-lights-jv]: Brønnøysundregistrene — Enhetsregisteret: NORTHERN LIGHTS JV DA (926 655 779)
+[^brreg-northern-lights-rong]: Brønnøysundregistrene — Underenhet: NORTHERN LIGHTS JV DA AVD RONG (935 493 161)
+[^brreg-northern-lights-stavanger]: Brønnøysundregistrene — Underenhet: NORTHERN LIGHTS JV DA AVD STAVANGER (926 692 283)
+[^kartverket-adresse-oygarden]: Kartverket Adressesøk — Ljøsøyvegen 97, 5337 Rong, Øygarden
+[^kartverket-wfs-bygning-oygarden]: Kartverket Matrikkelen Bygningspunkt WFS — Industriområde Ljøsøyvegen 97
+[^kartverket-dtm1-oygarden]: Kartverket Høydedata DTM1 — Terrenghøyde ved bygningspunkt ${targetBldg.bygningsnummer}
+[^kartverket-dom1-oygarden]: Kartverket Høydedata DOM1 — Overflatehøyde ved bygningspunkt ${targetBldg.bygningsnummer}
 `;
-  await fs.writeFile(path.join(REF_DIR, 'northern-lights-jv-da-oygarden.md'), md, 'utf8');
-  return { buildings: buildings.length, dtmZ: dtmPt.z, domZ: domPt.z, roofHeightM };
+
+  fs.mkdirSync(REFS_DIR, { recursive: true });
+  const outPath = path.join(REFS_DIR, 'northern-lights-entity-site.md');
+  fs.writeFileSync(outPath, md, 'utf8');
+  return outPath;
+}
+
+async function syncLovdataCo2() {
+  fs.mkdirSync(CACHE_DIR, { recursive: true });
+  const archiveName = 'gjeldende-sentrale-forskrifter.tar.bz2';
+  const archiveUrl = `https://api.lovdata.no/v1/publicData/get/${archiveName}`;
+  const archivePath = path.join(CACHE_DIR, archiveName);
+
+  if (!fs.existsSync(archivePath) || fs.statSync(archivePath).size < 100000) {
+    const res = await fetch(archiveUrl);
+    if (!res.ok) throw new Error(`HTTP ${res.status} downloading ${archiveUrl}`);
+    const buf = Buffer.from(await res.arrayBuffer());
+    fs.writeFileSync(archivePath, buf);
+  }
+
+  // List archive entries and search for CO2-lagringsforskriften (2014-12-05-1517) by listing and inspecting title
+  const listOut = execFileSync('tar', ['-tjf', archivePath], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const entries = listOut.split(/\r?\n/).filter((e) => e.endsWith('.xml'));
+
+  // Extract candidate 2014 regulations or search directly by title
+  const extractDir = path.join(CACHE_DIR, 'lovdata-co2');
+  fs.mkdirSync(extractDir, { recursive: true });
+
+  // Narrow by 20141205 first if present, else scan 2014
+  let candidates = entries.filter((e) => e.includes('20141205'));
+  if (candidates.length === 0) candidates = entries.filter((e) => e.includes('2014'));
+
+  let matchedEntry = null;
+  let matchedXml = null;
+  let matchedTitle = null;
+
+  for (const entry of candidates) {
+    execFileSync('tar', ['-xjf', archivePath, '-C', extractDir, entry]);
+    const xml = fs.readFileSync(path.join(extractDir, entry), 'utf8');
+    const titleMatch = xml.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    const title = titleMatch ? stripTags(titleMatch[1]) : '';
+    if (/lagring av CO2|CO2-lagringsforskriften/i.test(title)) {
+      matchedEntry = entry;
+      matchedXml = xml;
+      matchedTitle = title;
+      break;
+    }
+  }
+
+  if (!matchedEntry || !matchedXml) {
+    throw new Error('Could not locate CO2-lagringsforskriften by <title> in Lovdata archive');
+  }
+
+  // Extract key sections (Kapittel 1, 4, 5, 6, 7 - formål, utnyttelsestillatelse, transport, lagring, overvåking)
+  const articles = [...matchedXml.matchAll(/<article[^>]*class="legalArticle"[^>]*>([\s\S]*?)<\/article>/gi)]
+    .map((m) => stripTags(m[1]))
+    .filter((t) => t.length > 20);
+
+  if (articles.length === 0) {
+    throw new Error('0 <article class="legalArticle"> elements matched in CO2-lagringsforskriften XML');
+  }
+
+  // Keep concise high-signal excerpt within ~9,500 chars on complete article boundaries
+  const selected = [];
+  let totalChars = 0;
+  const maxChars = 9500;
+  for (const art of articles) {
+    if (totalChars + art.length + 4 > maxChars) break;
+    selected.push(art);
+    totalChars += art.length + 4;
+  }
+
+  const sourceUrl = `${archiveUrl}#${matchedEntry}`;
+  const md = `---
+type: Reference
+title: "${matchedTitle.replace(/"/g, '\\"')}"
+description: "Gjeldende norsk forskrift om utnyttelse av undersjøiske reservoarer på kontinentalsokkelen til lagring av CO2 og om transport av CO2 på kontinentalsokkelen (Lovdata åpne data)."
+tags: [co2-lagringsforskriften, lovdata, ccs, kontinentalsokkelen, regulering]
+status: stable
+x-okstudio-license: "NLOD 2.0 (Lovdata åpne data)"
+generated:
+  by: northern-lights-open-data-sync/1.0
+  at: "${NOW_ISO}"
+verified:
+  - by: northern-lights-open-data-sync/1.0
+    at: "${NOW_ISO}"
+stale_after: "${STALE_ISO}"
+sources:
+  - id: lovdata-co2-lagringsforskriften
+    resource: "${sourceUrl}"
+    title: "${matchedTitle.replace(/"/g, '\\"')}"
+    mime_type: application/xml
+    retrieved_at: "${NOW_ISO}"
+---
+
+# ${matchedTitle}
+
+Utdrag av gjeldende bestemmelser hentet fra Lovdatas åpne offentlige datasett (\`${matchedEntry}\`)[^lovdata-co2-lagringsforskriften].
+
+## Authoritative Content
+
+${selected.join('\n\n')}
+
+[^lovdata-co2-lagringsforskriften]: ${matchedTitle}
+`;
+
+  fs.mkdirSync(REFS_DIR, { recursive: true });
+  const outPath = path.join(REFS_DIR, 'co2-lagringsforskriften.md');
+  fs.writeFileSync(outPath, md, 'utf8');
+  return outPath;
 }
 
 async function syncAll() {
-  await fs.mkdir(REF_DIR, { recursive: true });
-  const lovdata = await syncLovdataReferences();
-  const site = await syncEntityAndSiteReference();
-  console.error(`[northern-lights-open-data-mcp] Synced Lovdata (${lovdata.join(', ')}) + Brreg/Kartverket (buildings=${site.buildings}, DTM=${site.dtmZ}m, DOM=${site.domZ}m, roof=${site.roofHeightM}m)`);
-  return { lovdata, site };
+  const results = [];
+  results.push(await syncEntityAndSite());
+  results.push(await syncLovdataCo2());
+  return results;
 }
 
 async function handleToolCall(name) {
-  if (name === 'sync_all_references') {
-    const res = await syncAll();
-    return JSON.stringify(res, null, 2);
+  if (name === 'sync_all') {
+    const files = await syncAll();
+    return `Synced ${files.length} reference files:\n${files.join('\n')}`;
   }
   throw new Error(`Unknown tool: ${name}`);
 }
 
 if (process.argv.includes('--sync')) {
-  await syncAll();
+  const files = await syncAll();
+  console.log(`Synced:\n${files.join('\n')}`);
   process.exit(0);
 }
 
-let useContentLengthFraming = false;
-let rawBuffer = Buffer.alloc(0);
+let useContentLengthFraming = false, rawBuffer = Buffer.alloc(0);
 const sendRpc = (obj) => {
   const json = JSON.stringify(obj);
   process.stdout.write(useContentLengthFraming ? `Content-Length: ${Buffer.byteLength(json, 'utf8')}\r\n\r\n${json}` : `${json}\n`);
